@@ -1,1 +1,31 @@
-<p>categories works!</p>
+<section class="categories">
+  @if (isLoading()) {
+    <div class="categories__grid">
+      @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+        <div class="category-card category-card--skeleton">
+          <div class="skeleton skeleton__image"></div>
+          <div class="skeleton skeleton__title"></div>
+          <div class="skeleton skeleton__description"></div>
+          <div class="skeleton skeleton__count"></div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="categories__grid">
+      @for (category of categories(); track category.id) {
+        <article class="category-card">
+          <div class="category-card__image">
+            <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" />
+          </div>
+
+          <div class="category-card__content">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+
+            <span class="category-card__count"> {{ category.productCount }} products </span>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

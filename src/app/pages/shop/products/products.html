@@ -1,1 +1,99 @@
-<p>products works!</p>
+<section class="products">
+  <div class="products-header">
+    <h2>Our Products</h2>
+    <p>Explore our latest tech products.</p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="products-grid">
+      @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+        <article class="product-card skeleton">
+          <div class="skeleton-image"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line small"></div>
+          <div class="skeleton-line price"></div>
+          <div class="skeleton-button"></div>
+        </article>
+      }
+    </div>
+  } @else if (hasError()) {
+    <div class="products-message error">
+      <h3>Something went wrong!</h3>
+      <p>We couldn't load the products. Please try again.</p>
+      <button type="button" (click)="getEveryProduct()">
+        Try Again
+      </button>
+    </div>
+  } @else if (products().length === 0) {
+    <div class="products-message empty">
+      <h3>No products found</h3>
+      <p>There are currently no products available.</p>
+    </div>
+  } @else {
+    <div class="products-grid">
+      @for (product of products(); track product.id) {
+        <article class="product-card">
+
+          <div class="product-image">
+            <img
+              [src]="product.imageUrl"
+              [alt]="product.name"
+              loading="lazy"
+            />
+
+            @if (product.stock === 0) {
+              <span class="stock-badge out-of-stock">
+                Out of stock
+              </span>
+            } @else {
+              <span class="stock-badge">
+                In stock
+              </span>
+            }
+          </div>
+
+          <div class="product-info">
+            <span class="product-brand">{{ product.brand }}</span>
+
+            <h3>{{ product.name }}</h3>
+
+            <div class="product-rating">
+              <span>★</span>
+              {{ product.rating | number:'1.1-1' }}
+            </div>
+
+            <div class="product-bottom">
+              <span class="product-price">
+                {{ product.price }} ₾
+              </span>
+
+              <span class="product-stock">
+                {{ product.stock }} available
+              </span>
+            </div>
+
+            <div class="product-actions">
+              <button
+                type="button"
+                class="details-btn"
+                [disabled]="false"
+              >
+                Details
+              </button>
+
+              <button
+                type="button"
+                class="cart-btn"
+                [disabled]="product.stock === 0"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+        </article>
+      }
+    </div>
+  }
+</section>

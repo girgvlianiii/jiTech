@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
+import { Categories } from './categories/categories';
+import { Products } from './products/products';
 
 @Component({
   selector: 'app-shop',
-  imports: [],
+  imports: [Categories, Products],
   templateUrl: './shop.html',
   styleUrl: './shop.scss',
 })
