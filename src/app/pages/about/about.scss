@@ -1,0 +1,104 @@
+:host {
+  display: block;
+}
+
+.about {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.about__container {
+  max-width: 850px;
+  text-align: center;
+}
+
+.about__eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.about h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+
+.about h1 span {
+  display: block;
+  color: var(--primary);
+}
+
+.about__description {
+  max-width: 680px;
+  margin: 28px auto 0;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.about__note {
+  margin: 16px auto 30px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.about__button {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+  border-radius: var(--radius);
+  color: #fff;
+  background: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.about__button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.about__button span {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .about {
+    min-height: 55vh;
+    padding: 56px 0;
+  }
+
+  .about__description {
+    margin-top: 22px;
+    font-size: 0.98rem;
+  }
+
+  .about__note {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__button {
+    transition: none;
+  }
+
+  .about__button:hover {
+    transform: none;
+  }
+}

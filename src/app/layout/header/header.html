@@ -1,0 +1,101 @@
+<header class="header">
+  <div class="container header__inner">
+    <!-- Logo -->
+    <a routerLink="/" class="logo" aria-label="jiTech home">
+      <span class="logo__icon">j</span>
+      <span class="logo__text">ji<span>Tech</span></span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="navigation" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/shop" routerLinkActive="active"> Shop </a>
+
+      <a routerLink="/about-us" routerLinkActive="active"> About Us </a>
+    </nav>
+
+    <!-- Search -->
+    <form class="search" role="search" (submit)="$event.preventDefault()">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+
+      <input type="search" placeholder="Search products..." aria-label="Search products" />
+    </form>
+
+    <!-- Actions -->
+    <div class="header__actions">
+      <a routerLink="/favorites" class="icon-button" aria-label="Favorites">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+          ></path>
+        </svg>
+      </a>
+
+      <a routerLink="/cart" class="icon-button cart-button" aria-label="Shopping cart">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21 8H6"></path>
+          <circle cx="10" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+
+        <span class="cart-count">0</span>
+      </a>
+
+      <a routerLink="/login" class="login-button"> Sign in </a>
+
+      <!-- Mobile burger -->
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-label]="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+        [attr.aria-expanded]="isMenuOpen"
+        (click)="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation -->
+  <nav class="mobile-menu" aria-label="Mobile navigation" [class.mobile-menu--open]="isMenuOpen">
+    <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" (click)="closeMenu()">
+      Home 
+    </a>
+
+    <a routerLink="/shop" routerLinkActive="active" (click)="closeMenu()"> Shop </a>
+
+    <a routerLink="/about-us" routerLinkActive="active" (click)="closeMenu()"> About Us </a>
+
+    <a routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()"> Favorites </a>
+
+    <a routerLink="/cart" routerLinkActive="active" (click)="closeMenu()"> Cart </a>
+
+    <a routerLink="/login" class="mobile-menu__login" (click)="closeMenu()"> Sign in </a>
+  </nav>
+</header>
