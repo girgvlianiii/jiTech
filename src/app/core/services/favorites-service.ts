@@ -2,14 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ProductPagination } from '../models/product-model';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FavoritesService {
   private http = inject(HttpClient);
-  private baseUrl = 'https://shopapi.stepacademy.ge/api';
-  private stepKey = '3b074d9e-7eb6-48cb-9656-726466b9ac70';
+  private readonly baseUrl = environment.baseApiUrl;
+  private readonly stepKey = environment.stepKey;
 
   getFavorites(page: number): Observable<ProductPagination> {
     return this.http.get<ProductPagination>(`${this.baseUrl}/favorites?Take=8&Page=${page}`, {
