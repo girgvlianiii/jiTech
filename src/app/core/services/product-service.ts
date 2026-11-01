@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ProductResponse } from '../models/product-model';
+import { ProductResponse, ProductDetailsResponse } from '../models/product-model';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +15,16 @@ export class ProductService {
     return this.http.get<ProductResponse>(`${this.baseUrl}/products?Take=12&Page=${page}`, {
       headers: {
         accept: 'text/plain',
-        'X-STEP-KEY': `${this.stepKey}`,
+        'X-STEP-KEY': this.stepKey,
+      },
+    });
+  }
+
+  getProductById(id: number): Observable<ProductDetailsResponse> {
+    return this.http.get<ProductDetailsResponse>(`${this.baseUrl}/products/${id}`, {
+      headers: {
+        accept: 'text/plain',
+        'X-STEP-KEY': this.stepKey,
       },
     });
   }

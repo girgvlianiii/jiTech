@@ -39,3 +39,20 @@ export interface ProductResponse {
     email: string;
   };
 }
+
+export interface ProductDetailsModel extends ProductModel {
+  description: string;
+  imageUrls: string[];
+  specifications: Record<string, string>;
+}
+
+export interface ProductDetailsResponse {
+  data: ProductDetailsModel;
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}

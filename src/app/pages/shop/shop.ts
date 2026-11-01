@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Categories } from './categories/categories';
 import { Products } from './products/products';
 

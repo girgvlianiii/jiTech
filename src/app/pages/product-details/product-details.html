@@ -1,0 +1,94 @@
+@if (isLoading()) {
+  <section class="product-details__state">
+    <p>Loading product...</p>
+  </section>
+} @else if (hasError()) {
+  <section class="product-details__state">
+    <h2>Something went wrong</h2>
+    <p>We couldn't load this product. Please try again.</p>
+  </section>
+} @else if (product(); as product) {
+  <main class="product-details">
+    <!-- Breadcrumb -->
+    <nav class="product-details__breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/shop">Shop</a>
+      <span>/</span>
+      <span>{{ product.category.name }}</span>
+    </nav>
+
+    <!-- Product Overview -->
+    <section class="product-details__overview">
+      <!-- Image Gallery -->
+      <div class="product-details__gallery">
+        <div class="product-details__main-image">
+          <img [src]="selectedImage() || product.imageUrl" [alt]="product.name" />
+        </div>
+
+        <div class="product-details__thumbnails">
+          @for (image of product.imageUrls; track image) {
+            <button
+              class="product-details__thumbnail"
+              type="button"
+              [class.active]="selectedImage() === image"
+              (click)="selectedImage.set(image)"
+            >
+              <img [src]="image" [alt]="product.name" />
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Product Information -->
+      <div class="product-details__info">
+        <span class="product-details__category">
+          {{ product.category.name }}
+        </span>
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="product-details__brand">{{ product.brand }} · {{ product.model }}</p>
+
+        <div class="product-details__rating">
+          <span>★</span>
+          {{ product.rating }}
+        </div>
+
+        <p class="product-details__description">
+          {{ product.description }}
+        </p>
+
+        <div class="product-details__price">
+          {{ product.price | currency: 'GEL' : 'symbol-narrow' }}
+        </div>
+
+        <div class="product-details__stock">
+          @if (product.stock > 0) {
+            <span>In stock ({{ product.stock }} available)</span>
+          } @else {
+            <span>Currently unavailable</span>
+          }
+        </div>
+
+        <button class="product-details__add-to-cart" type="button" [disabled]="product.stock <= 0">
+          Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <!-- Product Specifications -->
+    <section class="product-details__specifications">
+      <h2>Specifications</h2>
+
+      <div class="product-details__spec-list">
+        @for (spec of product.specifications | keyvalue; track spec.key) {
+          <div class="product-details__spec-item">
+            <span>{{ spec.key }}</span>
+            <span>{{ spec.value }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+}

@@ -21,9 +21,7 @@
     <div class="products-message error">
       <h3>Something went wrong!</h3>
       <p>We couldn't load the products. Please try again.</p>
-      <button type="button" (click)="getEveryProduct()">
-        Try Again
-      </button>
+      <button type="button" (click)="getEveryProduct()">Try Again</button>
     </div>
   } @else if (products().length === 0) {
     <div class="products-message empty">
@@ -34,22 +32,13 @@
     <div class="products-grid">
       @for (product of products(); track product.id) {
         <article class="product-card">
-
           <div class="product-image">
-            <img
-              [src]="product.imageUrl"
-              [alt]="product.name"
-              loading="lazy"
-            />
+            <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
 
             @if (product.stock === 0) {
-              <span class="stock-badge out-of-stock">
-                Out of stock
-              </span>
+              <span class="stock-badge out-of-stock"> Out of stock </span>
             } @else {
-              <span class="stock-badge">
-                In stock
-              </span>
+              <span class="stock-badge"> In stock </span>
             }
           </div>
 
@@ -60,17 +49,13 @@
 
             <div class="product-rating">
               <span>★</span>
-              {{ product.rating | number:'1.1-1' }}
+              {{ product.rating | number: '1.1-1' }}
             </div>
 
             <div class="product-bottom">
-              <span class="product-price">
-                {{ product.price }} ₾
-              </span>
+              <span class="product-price"> {{ product.price }} ₾ </span>
 
-              <span class="product-stock">
-                {{ product.stock }} available
-              </span>
+              <span class="product-stock"> {{ product.stock }} available </span>
             </div>
 
             <div class="product-actions">
@@ -78,20 +63,16 @@
                 type="button"
                 class="details-btn"
                 [disabled]="false"
+                (click)="goToProduct(product.id)"
               >
                 Details
               </button>
 
-              <button
-                type="button"
-                class="cart-btn"
-                [disabled]="product.stock === 0"
-              >
+              <button type="button" class="cart-btn" [disabled]="product.stock === 0">
                 Add to cart
               </button>
             </div>
           </div>
-
         </article>
       }
     </div>

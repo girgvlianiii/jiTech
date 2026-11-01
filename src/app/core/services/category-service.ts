@@ -16,7 +16,7 @@ export class CategoryService {
       {
         headers: {
           accept: "*/*",
-          "X-STEP-KEY": `${this.stepKey}`
+          "X-STEP-KEY": this.stepKey
         }
       }
     );
