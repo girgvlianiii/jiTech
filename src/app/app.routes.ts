@@ -30,6 +30,11 @@ export const routes: Routes = [
         path: 'register',
         loadComponent: () => import('./pages/auth/register/register').then((p) => p.Register),
       },
+      {
+        path: 'verify-email',
+        loadComponent: () =>
+          import('./pages/auth/verify-email/verify-email').then((p) => p.VerifyEmail),
+      },
     ],
   },
   {

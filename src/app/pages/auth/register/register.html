@@ -51,6 +51,14 @@
           autocomplete="new-password"
         />
       </div>
+      <div class="password-hint">
+        <p>Password must contain:</p>
+        <ul>
+          <li>At least 8 characters</li>
+          <li>At least one uppercase letter (A–Z)</li>
+          <li>At least one special character (!@#$...)</li>
+        </ul>
+      </div>
 
       <button type="submit" [disabled]="registerForm.invalid || isLoading()">
         {{ isLoading() ? 'Creating account...' : 'Create account' }}
