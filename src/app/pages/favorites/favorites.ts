@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FavoritesService } from '../../core/services/favorites-service';
 import { ProductModel } from '../../core/models/product-model';
+import { AuthService } from '../../core/services/auth-service';
 
 @Component({
   selector: 'app-favorites',
@@ -10,6 +11,8 @@ import { ProductModel } from '../../core/models/product-model';
 })
 export class Favorites implements OnInit {
   private favoritesService = inject(FavoritesService);
+  private authService = inject(AuthService);
+
   favoriteProducts = signal<ProductModel[]>([]);
   isLoading = signal<boolean>(true);
   hasError = signal<boolean>(false);
@@ -38,6 +41,6 @@ export class Favorites implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getFavorites(1)
+    this.getFavorites(1);
   }
 }

@@ -38,10 +38,11 @@ export class VerifyEmail {
     this.authService.verifyEmail(data).subscribe({
       next: (res) => {
         this.isLoading.set(false);
-
-        this.authService.saveTokens(res.data.accessToken, res.data.refreshToken);
-
-        this.router.navigate(['/auth/login']);
+        this.router.navigate(['/auth/login'], {
+          state: {
+            email: this.verifyForm.controls.email.value,
+          },
+        });
       },
       error: (err) => {
         this.isLoading.set(false);

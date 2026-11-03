@@ -65,7 +65,11 @@
         <span class="cart-count">0</span>
       </a>
 
-      <a routerLink="/auth" class="login-button"> Sign in </a>
+      @if (authService.isLoggedIn()) {
+        <a routerLink="/account" class="auth-link">My Account</a>
+      } @else {
+        <a routerLink="/auth/login" class="auth-link">Sign in</a>
+      }
 
       <!-- Mobile burger -->
       <button
@@ -84,8 +88,13 @@
 
   <!-- Mobile navigation -->
   <nav class="mobile-menu" aria-label="Mobile navigation" [class.mobile-menu--open]="isMenuOpen">
-    <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" (click)="closeMenu()">
-      Home 
+    <a
+      routerLink="/"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLinkActive="active"
+      (click)="closeMenu()"
+    >
+      Home
     </a>
 
     <a routerLink="/shop" routerLinkActive="active" (click)="closeMenu()"> Shop </a>

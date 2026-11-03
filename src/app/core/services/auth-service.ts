@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
 import {
   LoginRequest,
@@ -22,9 +22,13 @@ export class AuthService {
   private readonly ACCESS_TOKEN = 'accessToken';
   private readonly REFRESH_TOKEN = 'refreshToken';
 
+  isLoggedIn = signal<boolean>(!!localStorage.getItem(this.ACCESS_TOKEN))
+
   saveTokens(accessToken: string, refreshToken: string): void {
     localStorage.setItem(this.ACCESS_TOKEN, accessToken);
     localStorage.setItem(this.REFRESH_TOKEN, refreshToken);
+
+    this.isLoggedIn.set(true)
   }
 
   getAccessToken(): string | null {
@@ -38,6 +42,8 @@ export class AuthService {
   clearTokens(): void {
     localStorage.removeItem(this.ACCESS_TOKEN);
     localStorage.removeItem(this.REFRESH_TOKEN);
+
+    this.isLoggedIn.set(false)
   }
 
   registerUser(user: RegisterModel): Observable<RegisterResponse> {
@@ -71,5 +77,15 @@ export class AuthService {
         },
       },
     );
+  }
+
+  loginUser(data: LoginRequest): Observable<VerifyEmailResponse> {
+    return this.http.post<VerifyEmailResponse>(`${this.baseUrl}/auth/login`, data, {
+      headers: {
+        accept: '*/*',
+        'X-STEP-KEY': this.stepKey,
+        'Content-Type': 'application/json',
+      },
+    });
   }
 }
