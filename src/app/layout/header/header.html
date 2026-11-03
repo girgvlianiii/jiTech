@@ -65,11 +65,7 @@
         <span class="cart-count">0</span>
       </a>
 
-      @if (authService.isLoggedIn()) {
-        <a routerLink="/account" class="auth-link">My Account</a>
-      } @else {
-        <a routerLink="/auth/login" class="auth-link">Sign in</a>
-      }
+      <a routerLink="/auth/login" class="auth-link">Sign in</a>
 
       <!-- Mobile burger -->
       <button
