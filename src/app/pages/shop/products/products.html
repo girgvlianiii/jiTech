@@ -75,6 +75,28 @@
           </div>
         </article>
       }
+
+      <div class="pagination">
+        <button
+          type="button"
+          class="pagination__btn"
+          (click)="previousPage()"
+          [disabled]="currentPage() === 1 || isLoading()"
+        >
+          &larr; Previous
+        </button>
+
+        <span class="pagination__info"> Page {{ currentPage() }} of {{ totalPages() }} </span>
+
+        <button
+          type="button"
+          class="pagination__btn pagination__btn--next"
+          (click)="nextPage()"
+          [disabled]="!hasMore() || isLoading()"
+        >
+          Next &rarr;
+        </button>
+      </div>
     </div>
   }
 </section>
