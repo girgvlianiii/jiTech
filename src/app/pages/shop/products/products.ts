@@ -1,16 +1,20 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, input, signal, effect } from '@angular/core';
 import { ProductService } from '../../../core/services/product-service';
 import { ProductModel } from '../../../core/models/product-model';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-products',
   imports: [DecimalPipe],
   templateUrl: './products.html',
   styleUrl: './products.scss',
 })
-export class Products implements OnInit {
+export class Products {
   private productService = inject(ProductService);
+  private router = inject(Router);
+
+  categoryId = input<number | null>(null);
 
   products = signal<ProductModel[]>([]);
   isLoading = signal<boolean>(true);
@@ -19,11 +23,26 @@ export class Products implements OnInit {
   currentPage = signal<number>(1);
   totalPages = signal<number>(1);
 
-  getEveryProduct(page: number = 1) {
+  constructor() {
+    effect(() => {
+      this.categoryId();
+      this.currentPage.set(1);
+      this.loadProducts(1);
+    });
+  }
+
+  loadProducts(page: number = 1): void {
     this.isLoading.set(true);
     this.hasError.set(false);
 
-    this.productService.getEveryProduct(page).subscribe({
+    const categoryId = this.categoryId();
+
+    const request =
+      categoryId === null
+        ? this.productService.getEveryProduct(page)
+        : this.productService.filterProducts(categoryId, page);
+
+    request.subscribe({
       next: (res) => {
         this.products.set(res.data.items);
         this.currentPage.set(res.data.currentPage);
@@ -39,24 +58,19 @@ export class Products implements OnInit {
     });
   }
 
-  private router = inject(Router);
-
   goToProduct(id: number): void {
     this.router.navigate(['/product-details', id]);
   }
 
   previousPage(): void {
     if (this.currentPage() > 1 && !this.isLoading()) {
-      this.getEveryProduct(this.currentPage() - 1);
-    }
-  }
-  nextPage(): void {
-    if (this.hasMore() && !this.isLoading()) {
-      this.getEveryProduct(this.currentPage() + 1);
+      this.loadProducts(this.currentPage() - 1);
     }
   }
 
-  ngOnInit(): void {
-    this.getEveryProduct();
+  nextPage(): void {
+    if (this.hasMore() && !this.isLoading()) {
+      this.loadProducts(this.currentPage() + 1);
+    }
   }
 }

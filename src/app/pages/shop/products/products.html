@@ -21,7 +21,7 @@
     <div class="products-message error">
       <h3>Something went wrong!</h3>
       <p>We couldn't load the products. Please try again.</p>
-      <button type="button" (click)="getEveryProduct()">Try Again</button>
+      <button type="button" (click)="loadProducts()">Try Again</button>
     </div>
   } @else if (products().length === 0) {
     <div class="products-message empty">
@@ -36,15 +36,14 @@
             <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
 
             @if (product.stock === 0) {
-              <span class="stock-badge out-of-stock"> Out of stock </span>
+              <span class="stock-badge out-of-stock">Out of stock</span>
             } @else {
-              <span class="stock-badge"> In stock </span>
+              <span class="stock-badge">In stock</span>
             }
           </div>
 
           <div class="product-info">
             <span class="product-brand">{{ product.brand }}</span>
-
             <h3>{{ product.name }}</h3>
 
             <div class="product-rating">
@@ -53,18 +52,12 @@
             </div>
 
             <div class="product-bottom">
-              <span class="product-price"> {{ product.price }} ₾ </span>
-
-              <span class="product-stock"> {{ product.stock }} available </span>
+              <span class="product-price">{{ product.price }} ₾</span>
+              <span class="product-stock">{{ product.stock }} available</span>
             </div>
 
             <div class="product-actions">
-              <button
-                type="button"
-                class="details-btn"
-                [disabled]="false"
-                (click)="goToProduct(product.id)"
-              >
+              <button type="button" class="details-btn" (click)="goToProduct(product.id)">
                 Details
               </button>
 
@@ -75,28 +68,28 @@
           </div>
         </article>
       }
+    </div>
 
-      <div class="pagination">
-        <button
-          type="button"
-          class="pagination__btn"
-          (click)="previousPage()"
-          [disabled]="currentPage() === 1 || isLoading()"
-        >
-          &larr; Previous
-        </button>
+    <div class="pagination">
+      <button
+        type="button"
+        class="pagination__btn"
+        (click)="previousPage()"
+        [disabled]="currentPage() === 1 || isLoading()"
+      >
+        &larr; Previous
+      </button>
 
-        <span class="pagination__info"> Page {{ currentPage() }} of {{ totalPages() }} </span>
+      <span class="pagination__info"> Page {{ currentPage() }} of {{ totalPages() }} </span>
 
-        <button
-          type="button"
-          class="pagination__btn pagination__btn--next"
-          (click)="nextPage()"
-          [disabled]="!hasMore() || isLoading()"
-        >
-          Next &rarr;
-        </button>
-      </div>
+      <button
+        type="button"
+        class="pagination__btn pagination__btn--next"
+        (click)="nextPage()"
+        [disabled]="!hasMore() || isLoading()"
+      >
+        Next &rarr;
+      </button>
     </div>
   }
 </section>

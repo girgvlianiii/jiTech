@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Categories } from './categories/categories';
 import { Products } from './products/products';
 
@@ -8,4 +8,10 @@ import { Products } from './products/products';
   templateUrl: './shop.html',
   styleUrl: './shop.scss',
 })
-export class Shop {}
+export class Shop {
+  selectedCategoryId = signal<number | null>(null);
+
+  onCategorySelected(id: number | null) {
+    this.selectedCategoryId.set(id);
+  }
+}

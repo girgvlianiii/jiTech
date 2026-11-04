@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, output, signal } from '@angular/core';
 import { CategoryService } from '../../../core/services/category-service';
 import { CategoryModel } from '../../../core/models/category-model';
 
@@ -10,19 +10,32 @@ import { CategoryModel } from '../../../core/models/category-model';
 })
 export class Categories implements OnInit {
   private CategoryService = inject(CategoryService);
+
   categories = signal<CategoryModel[]>([]);
-  isLoading = signal<boolean>(true)
+  isLoading = signal<boolean>(true);
+  selectedCategoryId = signal<number | null>(null);
+
+  categorySelected = output<number | null>();
+
+  selectCategory(id: number) {
+    if (this.selectedCategoryId() === id) {
+      this.selectedCategoryId.set(null);
+    } else {
+      this.selectedCategoryId.set(id);
+    }
+    this.categorySelected.emit(this.selectedCategoryId());
+  }
 
   getCategories() {
     this.CategoryService.getCategories().subscribe({
       next: (data) => {
-        this.categories.set(data.data)
-        this.isLoading.set(false)
+        this.categories.set(data.data);
+        this.isLoading.set(false);
       },
       error: (err) => {
-        console.log("Categories render failed :( " + err.message)
-        this.isLoading.set(false)
-      }
+        console.log('Categories render failed :( ' + err.message);
+        this.isLoading.set(false);
+      },
     });
   }
 

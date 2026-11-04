@@ -1,11 +1,9 @@
 <section class="shop">
   <div class="shop__heading">
     <h1>Our Shop</h1>
-    <p>
-      Explore our collection of products and find what you need.
-    </p>
+    <p>Explore our collection of products and find what you need.</p>
   </div>
 </section>
 
-<app-categories></app-categories>
-<app-products></app-products>
+<app-categories (categorySelected)="onCategorySelected($event)"></app-categories>
+<app-products [categoryId]="selectedCategoryId()"></app-products>

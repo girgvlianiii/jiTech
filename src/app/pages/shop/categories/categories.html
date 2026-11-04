@@ -1,3 +1,4 @@
+
 <section class="categories">
   @if (isLoading()) {
     <div class="categories__grid">
@@ -13,7 +14,11 @@
   } @else {
     <div class="categories__grid">
       @for (category of categories(); track category.id) {
-        <article class="category-card">
+        <article
+          class="category-card"
+          (click)="selectCategory(category.id)"
+          [class.category-card--selected]="selectedCategoryId() === category.id"
+        >
           <div class="category-card__image">
             <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" />
           </div>
@@ -21,8 +26,9 @@
           <div class="category-card__content">
             <h3>{{ category.name }}</h3>
             <p>{{ category.description }}</p>
-
-            <span class="category-card__count"> {{ category.productCount }} products </span>
+            <span class="category-card__count">
+              {{ category.productCount }} products
+            </span>
           </div>
         </article>
       }

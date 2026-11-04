@@ -1,6 +1,9 @@
+
 :host {
   display: block;
 }
+
+/* Hero */
 
 .hero {
   min-height: calc(100vh - 100px);
@@ -18,6 +21,44 @@
   gap: 72px;
 }
 
+/* Animations */
+
+@keyframes heroImageReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-45px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes heroContentReveal {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Image */
 
 .hero__image {
@@ -28,6 +69,7 @@
   overflow: hidden;
   border-radius: 24px;
   background: var(--surface);
+  animation: heroImageReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero__image::after {
@@ -48,13 +90,14 @@
 }
 
 .hero__image:hover img {
-  transform: scale(1.035);
+  transform: scale(1.055);
 }
 
 /* Text content */
 
 .hero__content {
   max-width: 560px;
+  animation: heroContentReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .hero__eyebrow {
@@ -64,6 +107,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
+  animation: heroTextReveal 0.7s ease 0.45s both;
 }
 
 .hero__content h1 {
@@ -73,6 +117,7 @@
   font-weight: 750;
   line-height: 1.08;
   letter-spacing: -0.055em;
+  animation: heroTextReveal 0.8s ease 0.6s both;
 }
 
 .hero__content h1 span {
@@ -86,6 +131,7 @@
   color: var(--text-secondary);
   font-size: 1.05rem;
   line-height: 1.85;
+  animation: heroTextReveal 0.8s ease 0.75s both;
 }
 
 /* Buttons */
@@ -95,6 +141,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
+  animation: heroTextReveal 0.8s ease 0.9s both;
 }
 
 .button {
@@ -109,13 +156,13 @@
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition:
     background 0.2s ease,
     color 0.2s ease,
     border-color 0.2s ease,
     transform 0.2s ease,
     box-shadow 0.2s ease;
-    cursor: pointer;
 }
 
 .button:hover {
@@ -163,6 +210,7 @@
   margin-top: 38px;
   color: var(--text-secondary);
   font-size: 0.85rem;
+  animation: heroTextReveal 0.8s ease 1.05s both;
 }
 
 .hero__note-line {
@@ -258,7 +306,19 @@
   }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
+  .hero__image,
+  .hero__content,
+  .hero__eyebrow,
+  .hero__content h1,
+  .hero__description,
+  .hero__actions,
+  .hero__note {
+    animation: none;
+  }
+
   .hero__image img,
   .button,
   .button--primary span {
