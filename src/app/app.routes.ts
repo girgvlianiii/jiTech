@@ -11,6 +11,40 @@ export const routes: Routes = [
   },
 
   {
+    path: 'auth',
+    children: [
+      {
+        path: '',
+        redirectTo: 'login',
+        pathMatch: 'full',
+      },
+      {
+        path: 'login',
+        loadComponent: () => import('./pages/auth/login/login').then((p) => p.Login),
+      },
+      {
+        path: 'register',
+        loadComponent: () => import('./pages/auth/register/register').then((p) => p.Register),
+      },
+      {
+        path: 'verify-email',
+        loadComponent: () =>
+          import('./pages/auth/verify-email/verify-email').then((p) => p.VerifyEmail),
+      },
+      {
+        path: 'forgot-password',
+        loadComponent: () =>
+          import('./pages/auth/forgot-password/forgot-password').then((p) => p.ForgotPassword),
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () =>
+          import('./pages/auth/reset-password/reset-password').then((p) => p.ResetPassword),
+      },
+    ],
+  },
+
+  {
     path: '**',
     loadComponent: () => import('./pages/not-found/not-found').then((p) => p.NotFound),
   },
