@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth-service';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 export class Register {
   authService = inject(AuthService);
   private fb = inject(NonNullableFormBuilder);
+  private router = inject(Router);
 
   isLoading = signal<boolean>(false);
   hasError = signal<boolean>(false);
@@ -47,6 +48,11 @@ export class Register {
       next: (res) => {
         this.isLoading.set(false);
         this.registeredEmail.set(res.data);
+        this.router.navigate(['/auth/verify-email'], {
+          queryParams: {
+            email: res.data,
+          },
+        });
       },
       error: (err) => {
         this.isLoading.set(false);

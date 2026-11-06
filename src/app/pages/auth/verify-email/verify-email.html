@@ -1,1 +1,101 @@
-<p>verify-email works!</p>
+
+<section class="verify">
+  <div class="verify__card">
+    <!-- Logo -->
+    <a routerLink="/" class="logo" aria-label="jiTech home">
+      <span class="logo__icon">j</span>
+      <span class="logo__text">ji<span>Tech</span></span>
+    </a>
+
+    <!-- Heading -->
+    <div class="verify__heading">
+      <span class="verify__eyebrow">EMAIL VERIFICATION</span>
+      <h1>Verify your email</h1>
+      <p>
+        One last step! Enter the verification code we sent to
+        <strong>{{ email() }}</strong> to activate your account.
+      </p>
+    </div>
+
+    <!-- Error -->
+    @if (hasError() && errorMessage()) {
+      <div class="verify__error" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>{{ errorMessage() }}</span>
+      </div>
+    }
+
+    <!-- Form -->
+    <form (ngSubmit)="verifyEmail()">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          [value]="email() ?? ''"
+          (input)="email.set($any($event.target).value)"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+          [disabled]="isLoading()"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="code">Verification code</label>
+        <input
+          id="code"
+          type="text"
+          [value]="code()"
+          (input)="code.set($any($event.target).value)"
+          placeholder="Enter 6-digit code"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          autocomplete="one-time-code"
+          required
+          [disabled]="isLoading()"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="verify__submit"
+        [disabled]="isLoading() || !email() || !code()"
+      >
+        @if (isLoading()) {
+          <span class="spinner"></span>
+          <span>Verifying...</span>
+        } @else {
+          <span>Verify email</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        }
+      </button>
+    </form>
+
+    <!-- Resend -->
+    <div class="verify__resend">
+      <span>Didn't receive the code?</span>
+
+      <button
+        type="button"
+        class="verify__resend-button"
+        (click)="resendCode()"
+        [disabled]="isResending() || isLoading()"
+      >
+        @if (isResending()) {
+          Sending...
+        } @else {
+          Resend code
+        }
+      </button>
+    </div>
+
+    <!-- Back -->
+    <a routerLink="/auth/login" class="verify__back">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to sign in
+    </a>
+  </div>
+</section>
+

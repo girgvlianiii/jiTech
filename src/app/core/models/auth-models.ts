@@ -17,3 +17,21 @@ export interface RegisterResponse {
   data: string;
   meta: ApiMeta;
 }
+
+export interface VerifyEmailRequest {
+  email: string;
+  code: string;
+}
+
+export interface VerifyEmailResponse {
+  data: {
+    accessToken: string;
+    refreshToken: string;
+  };
+  meta: ApiMeta;
+}
+
+export interface ResendCodeResponse {
+  data: number;
+  meta: ApiMeta;
+}
