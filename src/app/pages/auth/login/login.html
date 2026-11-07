@@ -1,1 +1,113 @@
-<p>login works!</p>
+<section class="login">
+  <!-- Left side: Form -->
+  <div class="login__content">
+    <div class="login__card">
+      <!-- Logo -->
+      <a routerLink="/" class="logo" aria-label="jiTech home">
+        <span class="logo__icon">j</span>
+        <span class="logo__text">ji<span>Tech</span></span>
+      </a>
+
+      <!-- Heading -->
+      <div class="login__heading">
+        <span class="login__eyebrow">WELCOME BACK</span>
+        <h1>Sign in to <span>jiTech.</span></h1>
+        <p>Access your account and continue exploring technology.</p>
+      </div>
+
+      <!-- Error -->
+      @if (hasError() && errorMessage()) {
+        <div class="login__error" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <!-- Form -->
+      <form [formGroup]="formGroup" (ngSubmit)="login()">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            [class.input-error]="
+              formGroup.controls.email.invalid && formGroup.controls.email.touched
+            "
+          />
+
+          @if (formGroup.controls.email.touched && formGroup.controls.email.hasError('required')) {
+            <span class="form-error">Email address is required.</span>
+          } @else if (
+            formGroup.controls.email.touched && formGroup.controls.email.hasError('email')
+          ) {
+            <span class="form-error">Please enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            [class.input-error]="
+              formGroup.controls.password.invalid && formGroup.controls.password.touched
+            "
+          />
+
+          @if (
+            formGroup.controls.password.touched && formGroup.controls.password.hasError('required')
+          ) {
+            <span class="form-error">Password is required.</span>
+          }
+        </div>
+
+        <div class="login__forgot">
+          <a routerLink="/auth/forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login__submit" [disabled]="isLoading()">
+          @if (isLoading()) {
+            <span class="spinner"></span>
+            <span>Signing in...</span>
+          } @else {
+            <span>Sign in</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          }
+        </button>
+      </form>
+
+      <!-- Register link -->
+      <div class="login__register">
+        <span>Don't have an account?</span>
+        <a routerLink="/auth/register">Create an account</a>
+      </div>
+
+      <a routerLink="/" class="login__back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to home
+      </a>
+    </div>
+  </div>
+
+  <!-- Right side: Image -->
+  <div class="login__visual">
+    <img
+      src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&auto=format&fit=crop&q=85"
+      alt="Modern technology workspace"
+    />
+
+    <div class="login__visual-overlay"></div>
+
+    <div class="login__visual-content">
+      <span>YOUR TECH JOURNEY</span>
+      <h2>Everything you need, all in one place.</h2>
+      <p>Discover technology that moves with you.</p>
+    </div>
+  </div>
+</section>

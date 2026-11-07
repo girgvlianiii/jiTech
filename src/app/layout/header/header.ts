@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { TokenService } from '../../core/services/token-service';
 
 @Component({
   selector: 'app-header',
@@ -8,6 +9,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.scss',
 })
 export class Header {
+  private tokenService = inject(TokenService);
+  isAuthenticated = this.tokenService.isAuthenticated;
+
   isMenuOpen: boolean = false;
 
   toggleMenu(): void {

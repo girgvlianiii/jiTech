@@ -1,3 +1,9 @@
+:host{
+  min-height: 100vh;
+  overflow: clip;
+  display: block;
+}
+
 .auth {
   min-height: 100vh;
   display: grid;
@@ -264,5 +270,55 @@
     &__form-side {
       padding: 32px 20px;
     }
+  }
+}
+@keyframes authFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes authSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.auth {
+  animation: authFade 0.5s ease both;
+
+  &__form-container {
+    animation: authSlideLeft 0.7s ease both;
+  }
+
+  &__showcase {
+    animation: authSlideRight 0.7s ease both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth,
+  .auth__form-container,
+  .auth__showcase {
+    animation: none;
   }
 }

@@ -1,5 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import {
+  ForgotPasswordResponse,
+  LoginRequest,
+  LoginResponse,
   RegisterRequest,
   RegisterResponse,
   ResendCodeResponse,
@@ -41,6 +44,29 @@ export class AuthService {
   resendCode(email: string): Observable<ResendCodeResponse> {
     return this.http.post<ResendCodeResponse>(
       `${this.baseUrl}/auth/resend-email-verification/${email}`,
+      null,
+      {
+        headers: {
+          accept: '*/*',
+          'X-STEP-KEY': this.stepKey,
+        },
+      },
+    );
+  }
+
+  loginUser(data: LoginRequest): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.baseUrl}/auth/login`, data, {
+      headers: {
+        accept: '*/*',
+        'X-STEP-KEY': this.stepKey,
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+
+  forgotPassword(email: string): Observable<ForgotPasswordResponse> {
+    return this.http.post<ForgotPasswordResponse>(
+      `${this.baseUrl}/auth/forget-password/${email}`,
       null,
       {
         headers: {

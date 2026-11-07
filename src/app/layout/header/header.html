@@ -65,7 +65,11 @@
         <span class="cart-count">0</span>
       </a>
 
-      <a routerLink="/auth/login" class="auth-link">Sign in</a>
+      @if (isAuthenticated()) {
+        <a routerLink="/profile" class="auth-link">Profile</a>
+      } @else {
+        <a routerLink="/auth/register" class="auth-link">Sign in</a>
+      }
 
       <!-- Mobile burger -->
       <button

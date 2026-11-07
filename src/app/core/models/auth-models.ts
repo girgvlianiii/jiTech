@@ -31,7 +31,25 @@ export interface VerifyEmailResponse {
   meta: ApiMeta;
 }
 
+export interface LoginResponse {
+  data: {
+    accessToken: string;
+    refreshToken: string;
+  };
+  meta: ApiMeta;
+}
+
 export interface ResendCodeResponse {
   data: number;
+  meta: ApiMeta;
+}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface ForgotPasswordResponse {
+  data: string;
   meta: ApiMeta;
 }

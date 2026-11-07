@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home').then((p) => p.Home) },
@@ -42,6 +43,11 @@ export const routes: Routes = [
           import('./pages/auth/reset-password/reset-password').then((p) => p.ResetPassword),
       },
     ],
+  },
+  {
+    path: 'cart',
+    loadComponent: () => import('./pages/cart/cart').then((p) => p.Cart),
+    canActivate: [authGuard],
   },
 
   {

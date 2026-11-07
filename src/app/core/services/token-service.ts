@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
@@ -21,4 +21,6 @@ export class TokenService {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
   }
+
+  isAuthenticated = signal<boolean>(!!localStorage.getItem('accessToken'));
 }

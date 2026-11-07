@@ -1,0 +1,174 @@
+
+<main class="cart-page">
+  <div class="container cart-page__container">
+
+    <header class="cart-header">
+      <div>
+        <span class="cart-header__eyebrow">YOUR SHOPPING BAG</span>
+        <h1>Your Cart</h1>
+        <p>Review your items before heading to checkout.</p>
+      </div>
+
+      @if (cart()?.data?.totalCount) {
+        <span class="cart-header__count">
+          {{ cart()?.data?.totalCount }} items
+        </span>
+      }
+    </header>
+
+    @if (isLoading()) {
+      <div class="cart-message">
+        <div class="cart-message__spinner"></div>
+        <p>Loading your cart...</p>
+      </div>
+    } @else if (hasError()) {
+      <div class="cart-message">
+        <h2>Something went wrong</h2>
+        <p>{{ errorMessage() }}</p>
+        <button class="cart-button cart-button--primary" (click)="getCart()">
+          Try again
+        </button>
+      </div>
+    } @else if (!cart()?.data?.items?.length) {
+      <div class="cart-empty">
+        <div class="cart-empty__icon">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything to your cart yet.</p>
+
+        <a routerLink="/shop" class="cart-button cart-button--primary">
+          Continue shopping
+        </a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+
+        <section class="cart-items">
+          <div class="cart-items__heading">
+            <h2>Cart items</h2>
+            <span>{{ cart()?.data?.totalCount }} products</span>
+          </div>
+
+          @for (item of cart()?.data?.items; track item.id) {
+            <article class="cart-item">
+              <div class="cart-item__image">
+                <img
+                  [src]="item.product.imageUrl"
+                  [alt]="item.product.name"
+                />
+              </div>
+
+              <div class="cart-item__details">
+                <span class="cart-item__brand">
+                  {{ item.product.brand }}
+                </span>
+
+                <h3>{{ item.product.name }}</h3>
+
+                <span class="cart-item__category">
+                  {{ item.product.category.name }}
+                </span>
+
+                <span class="cart-item__price">
+                  {{ item.price | currency:'GEL':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="cart-item__actions">
+                <div class="cart-item__quantity">
+                  <button type="button" aria-label="Decrease quantity" disabled>
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+
+                  <span>{{ item.quantity }}</span>
+
+                  <button type="button" aria-label="Increase quantity" disabled>
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+
+                <span class="cart-item__total">
+                  {{ item.totalPrice | currency:'GEL':'symbol':'1.2-2' }}
+                </span>
+
+                <button
+                  type="button"
+                  class="cart-item__remove"
+                  aria-label="Remove item"
+                  disabled
+                >
+                  <i class="fa-regular fa-trash-can"></i>
+                  Remove
+                </button>
+              </div>
+            </article>
+          }
+
+          @if (totalPages() > 1) {
+            <div class="cart-pagination">
+              <button
+                type="button"
+                class="cart-pagination__button"
+                [disabled]="currentPage() <= 1"
+                (click)="previousPage()"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+                Previous
+              </button>
+
+              <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+
+              <button
+                type="button"
+                class="cart-pagination__button"
+                [disabled]="!hasMore()"
+                (click)="nextPage()"
+              >
+                Next
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          }
+        </section>
+
+        <aside class="cart-summary">
+          <h2>Order summary</h2>
+
+          <div class="cart-summary__row">
+            <span>Subtotal</span>
+            <span>
+              {{ getSubtotal() | currency:'GEL':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="cart-summary__row">
+            <span>Shipping</span>
+            <span class="cart-summary__free">Calculated at checkout</span>
+          </div>
+
+          <div class="cart-summary__divider"></div>
+
+          <div class="cart-summary__total">
+            <span>Total</span>
+            <strong>
+              {{ getSubtotal() | currency:'GEL':'symbol':'1.2-2' }}
+            </strong>
+          </div>
+
+          <button type="button" class="cart-button cart-button--primary" disabled>
+            Proceed to checkout
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <a routerLink="/shop" class="cart-summary__continue">
+            <i class="fa-solid fa-arrow-left"></i>
+            Continue shopping
+          </a>
+        </aside>
+
+      </div>
+    }
+  </div>
+</main>

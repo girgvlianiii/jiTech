@@ -1,0 +1,382 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 48px;
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  // Logo
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 64px;
+
+    &__icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      color: #fff;
+      background: var(--primary);
+      border-radius: 10px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    &__text {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+
+      span {
+        color: var(--primary);
+      }
+    }
+  }
+
+  // Heading
+  &__heading {
+    margin-bottom: 32px;
+
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(30px, 3vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+
+      span {
+        color: var(--primary);
+      }
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+  }
+
+  &__eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  // Form
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+
+    label {
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      padding: 0 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: var(--background);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+
+      &::placeholder {
+        color: #94a3b8;
+      }
+
+      &:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      &.input-error {
+        border-color: #ef4444;
+      }
+    }
+  }
+
+  .form-error {
+    color: #dc2626;
+    font-size: 12px;
+  }
+
+  &__forgot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    margin-bottom: 24px;
+
+    a {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 650;
+
+      &:hover {
+        color: var(--primary-hover);
+      }
+    }
+  }
+
+  // Error alert
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+  }
+
+  // Submit button
+  &__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+
+    &:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+
+  // Spinner
+  .spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  &__register {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 28px;
+    color: var(--text-secondary);
+    font-size: 13px;
+
+    a {
+      color: var(--primary);
+      font-weight: 700;
+
+      &:hover {
+        color: var(--primary-hover);
+      }
+    }
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 32px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  // Right image panel
+  &__visual {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #0f172a;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.85) 100%);
+  }
+
+  &__visual-content {
+    position: absolute;
+    right: 48px;
+    bottom: 64px;
+    left: 48px;
+    color: #fff;
+
+    span {
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      max-width: 480px;
+      margin: 14px 0;
+      font-size: clamp(30px, 3.5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 15px;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+
+    &__content {
+      padding: 48px 24px;
+    }
+
+    &__visual {
+      display: none;
+    }
+
+    .logo {
+      margin-bottom: 48px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login {
+    &__content {
+      padding: 36px 22px;
+    }
+
+    .logo {
+      margin-bottom: 40px;
+    }
+
+    &__heading h1 {
+      font-size: 32px;
+    }
+  }
+}
+
+// Entrance animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.login {
+  animation: fadeIn 0.6s ease both;
+
+  &__card {
+    animation: slideUp 0.7s ease 0.1s both;
+  }
+
+  &__visual {
+    animation: slideIn 0.8s ease both;
+  }
+
+  &__visual-content {
+    animation: slideUp 0.8s ease 0.3s both;
+  }
+}
+
+// Accessibility: respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce) {
+  .login,
+  .login__card,
+  .login__visual,
+  .login__visual-content {
+    animation: none;
+  }
+}
