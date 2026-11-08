@@ -14,6 +14,7 @@ export class CartService {
   private readonly baseUrl = environment.baseApiUrl;
   private readonly stepKey = environment.stepKey;
 
+
   getCart(page: number): Observable<CartResponse> {
     const params = new HttpParams().set('Take', 8).set('Page', page);
     return this.http.get<CartResponse>(`${this.baseUrl}/cart`, {

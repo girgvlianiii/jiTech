@@ -4,6 +4,7 @@ import { ProductModel } from '../../../core/models/product-model';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { CartService } from '../../../core/services/cart-service';
+import { FavoriteService } from '../../../core/services/favorite-service';
 
 @Component({
   selector: 'app-products',
@@ -15,6 +16,7 @@ export class Products {
   private productService = inject(ProductService);
   private router = inject(Router);
   private cartService = inject(CartService);
+  private favoriteService = inject(FavoriteService);
 
   categoryId = input<number | null>(null);
 
@@ -25,6 +27,7 @@ export class Products {
   currentPage = signal<number>(1);
   totalPages = signal<number>(1);
   addingToCartId = signal<number | null>(null);
+  togglingFavoriteId = signal<number | null>(null);
 
   notifications = signal<
     {
@@ -92,6 +95,38 @@ export class Products {
       error: () => {
         this.addingToCartId.set(null);
         this.showNotification("Couldn't add product to cart.", 'error');
+      },
+    });
+  }
+
+  toggleFavorite(product: ProductModel): void {
+    if (this.togglingFavoriteId() === product.id) return;
+
+    this.togglingFavoriteId.set(product.id);
+
+    const request = product.isFavorite
+      ? this.favoriteService.deleteFavorite(product.id)
+      : this.favoriteService.addToFavorites(product.id);
+
+    request.subscribe({
+      next: () => {
+        this.products.update((products) =>
+          products.map((item) =>
+            item.id === product.id ? { ...item, isFavorite: !item.isFavorite } : item,
+          ),
+        );
+
+        this.togglingFavoriteId.set(null);
+
+        this.showNotification(
+          product.isFavorite ? 'Removed from favorites!' : 'Added to favorites!',
+          'success',
+        );
+      },
+      error: (err) => {
+        console.error('Favorite update failed:', err);
+        this.togglingFavoriteId.set(null);
+        this.showNotification("Couldn't update favorites.", 'error');
       },
     });
   }

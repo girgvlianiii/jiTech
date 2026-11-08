@@ -1,0 +1,121 @@
+<section class="favorites">
+  <div class="container favorites__container">
+    <!-- Header -->
+    <div class="favorites__header">
+      <div class="favorites__title">
+        <i class="fa-regular fa-heart"></i>
+
+        <div>
+          <h1>My Favorites</h1>
+          <p>{{ favorites()?.data?.totalCount ?? 0 }} products saved</p>
+        </div>
+      </div>
+    </div>
+
+    @if (deleteError()) {
+      <p class="favorites__delete-error" role="alert">
+        {{ deleteError() }}
+      </p>
+    }
+
+    <!-- Loading -->
+    @if (isLoading()) {
+      <div class="favorites__state">
+        <span class="loader"></span>
+        <p>Loading your favorites...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @else if (hasError()) {
+      <div class="favorites__state favorites__state--error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <h2>Something went wrong</h2>
+        <p>{{ errorMessage() }}</p>
+
+        <button type="button" (click)="getFavorites()">Try again</button>
+      </div>
+    }
+
+    <!-- Empty -->
+    @else if (favorites()?.data?.items?.length === 0) {
+      <div class="favorites__empty">
+        <div class="favorites__empty-icon">
+          <i class="fa-regular fa-heart"></i>
+        </div>
+
+        <h2>Your favorites list is empty</h2>
+        <p>Start adding products to your favorites to see them here!</p>
+
+        <a routerLink="/shop">Go to Shop <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    }
+
+    <!-- Products -->
+    @else {
+      <div class="favorites__grid">
+        @for (product of favorites()?.data?.items; track product.id) {
+          <article class="favorite-card">
+            <button
+              type="button"
+              class="favorite-card__remove"
+              [disabled]="deletingFavoriteId() === product.id"
+              aria-label="Remove from favorites"
+              (click)="deleteFavorite(product.id)"
+            >
+              @if (deletingFavoriteId() === product.id) {
+                <i class="fa-solid fa-spinner fa-spin"></i>
+              } @else {
+                <i class="fa-solid fa-heart"></i>
+              }
+            </button>
+
+            <div class="favorite-card__image">
+              <img [src]="product.imageUrl" [alt]="product.name" />
+            </div>
+
+            <div class="favorite-card__content">
+              <span class="favorite-card__brand">
+                {{ product.brand }}
+              </span>
+
+              <h2>{{ product.name }}</h2>
+
+              <div class="favorite-card__rating">
+                <i class="fa-solid fa-star"></i>
+                <span>{{ product.rating }}</span>
+              </div>
+
+              <span class="favorite-card__price"> {{ product.price | number: '1.2-2' }} ₾ </span>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="favorites__pagination">
+          <button
+            type="button"
+            (click)="previousPage()"
+            [disabled]="currentPage() === 1 || isLoading()"
+            aria-label="Previous page"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <span>{{ currentPage() }} / {{ totalPages() }}</span>
+
+          <button
+            type="button"
+            (click)="nextPage()"
+            [disabled]="!hasMore() || isLoading()"
+            aria-label="Next page"
+          >
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

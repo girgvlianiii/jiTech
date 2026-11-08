@@ -46,6 +46,17 @@
           <div class="product-image">
             <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
 
+            <button
+              type="button"
+              class="favorite-btn"
+              [class.favorite-btn--active]="product.isFavorite"
+              [disabled]="togglingFavoriteId() === product.id"
+              [attr.aria-label]="product.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+              (click)="toggleFavorite(product)"
+            >
+              <i [class]="product.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+            </button>
+
             @if (product.stock === 0) {
               <span class="stock-badge out-of-stock">Out of stock</span>
             } @else {

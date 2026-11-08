@@ -45,6 +45,11 @@ export const routes: Routes = [
     ],
   },
   {
+    path: 'favorites',
+    loadComponent: () => import('./pages/favorites/favorites').then((p) => p.Favorites),
+    canActivate: [authGuard],
+  },
+  {
     path: 'cart',
     loadComponent: () => import('./pages/cart/cart').then((p) => p.Cart),
     canActivate: [authGuard],
