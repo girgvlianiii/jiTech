@@ -41,7 +41,7 @@ export class Login {
         this.tokenService.saveTokens(res.data.accessToken, res.data.refreshToken);
         this.isLoading.set(false);
         this.hasError.set(false);
-        this.router.navigate(['/']);
+        this.router.navigate(['/auth/verify-email']);
       },
       error: (err) => {
         this.isLoading.set(false);

@@ -27,3 +27,14 @@ export interface CartResponse {
     email: string;
   };
 }
+
+export interface AddToCartResponse {
+  data: number;
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}

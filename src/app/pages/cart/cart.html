@@ -1,7 +1,5 @@
-
 <main class="cart-page">
   <div class="container cart-page__container">
-
     <header class="cart-header">
       <div>
         <span class="cart-header__eyebrow">YOUR SHOPPING BAG</span>
@@ -10,9 +8,7 @@
       </div>
 
       @if (cart()?.data?.totalCount) {
-        <span class="cart-header__count">
-          {{ cart()?.data?.totalCount }} items
-        </span>
+        <span class="cart-header__count"> {{ cart()?.data?.totalCount }} items </span>
       }
     </header>
 
@@ -25,9 +21,7 @@
       <div class="cart-message">
         <h2>Something went wrong</h2>
         <p>{{ errorMessage() }}</p>
-        <button class="cart-button cart-button--primary" (click)="getCart()">
-          Try again
-        </button>
+        <button class="cart-button cart-button--primary" (click)="getCart()">Try again</button>
       </div>
     } @else if (!cart()?.data?.items?.length) {
       <div class="cart-empty">
@@ -38,13 +32,10 @@
         <h2>Your cart is empty</h2>
         <p>Looks like you haven't added anything to your cart yet.</p>
 
-        <a routerLink="/shop" class="cart-button cart-button--primary">
-          Continue shopping
-        </a>
+        <a routerLink="/shop" class="cart-button cart-button--primary"> Continue shopping </a>
       </div>
     } @else {
       <div class="cart-layout">
-
         <section class="cart-items">
           <div class="cart-items__heading">
             <h2>Cart items</h2>
@@ -54,10 +45,7 @@
           @for (item of cart()?.data?.items; track item.id) {
             <article class="cart-item">
               <div class="cart-item__image">
-                <img
-                  [src]="item.product.imageUrl"
-                  [alt]="item.product.name"
-                />
+                <img [src]="item.product.imageUrl" [alt]="item.product.name" />
               </div>
 
               <div class="cart-item__details">
@@ -72,33 +60,37 @@
                 </span>
 
                 <span class="cart-item__price">
-                  {{ item.price | currency:'GEL':'symbol':'1.2-2' }}
+                  {{ item.price | currency: 'GEL' : 'symbol' : '1.2-2' }}
                 </span>
               </div>
 
               <div class="cart-item__actions">
                 <div class="cart-item__quantity">
-                  <button type="button" aria-label="Decrease quantity" disabled>
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    (click)="updateQuantity(item.id, item.quantity - 1)"
+                    [disabled]="item.quantity <= 1"
+                  >
                     <i class="fa-solid fa-minus"></i>
                   </button>
 
                   <span>{{ item.quantity }}</span>
 
-                  <button type="button" aria-label="Increase quantity" disabled>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    (click)="updateQuantity(item.id, item.quantity + 1)"
+                  >
                     <i class="fa-solid fa-plus"></i>
                   </button>
                 </div>
 
                 <span class="cart-item__total">
-                  {{ item.totalPrice | currency:'GEL':'symbol':'1.2-2' }}
+                  {{ item.totalPrice | currency: 'GEL' : 'symbol' : '1.2-2' }}
                 </span>
 
-                <button
-                  type="button"
-                  class="cart-item__remove"
-                  aria-label="Remove item"
-                  disabled
-                >
+                <button type="button" class="cart-item__remove" aria-label="Remove item" (click)="removeItem(item.id)">
                   <i class="fa-regular fa-trash-can"></i>
                   Remove
                 </button>
@@ -139,7 +131,7 @@
           <div class="cart-summary__row">
             <span>Subtotal</span>
             <span>
-              {{ getSubtotal() | currency:'GEL':'symbol':'1.2-2' }}
+              {{ getSubtotal() | currency: 'GEL' : 'symbol' : '1.2-2' }}
             </span>
           </div>
 
@@ -153,7 +145,7 @@
           <div class="cart-summary__total">
             <span>Total</span>
             <strong>
-              {{ getSubtotal() | currency:'GEL':'symbol':'1.2-2' }}
+              {{ getSubtotal() | currency: 'GEL' : 'symbol' : '1.2-2' }}
             </strong>
           </div>
 
@@ -167,7 +159,6 @@
             Continue shopping
           </a>
         </aside>
-
       </div>
     }
   </div>

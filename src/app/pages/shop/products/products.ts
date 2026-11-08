@@ -3,6 +3,7 @@ import { ProductService } from '../../../core/services/product-service';
 import { ProductModel } from '../../../core/models/product-model';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { CartService } from '../../../core/services/cart-service';
 
 @Component({
   selector: 'app-products',
@@ -13,6 +14,7 @@ import { Router } from '@angular/router';
 export class Products {
   private productService = inject(ProductService);
   private router = inject(Router);
+  private cartService = inject(CartService);
 
   categoryId = input<number | null>(null);
 
@@ -22,6 +24,17 @@ export class Products {
   hasMore = signal<boolean>(false);
   currentPage = signal<number>(1);
   totalPages = signal<number>(1);
+  addingToCartId = signal<number | null>(null);
+
+  notifications = signal<
+    {
+      id: number;
+      message: string;
+      type: 'success' | 'error';
+    }[]
+  >([]);
+
+  private toastId = 0;
 
   constructor() {
     effect(() => {
@@ -54,6 +67,31 @@ export class Products {
         console.log('Products render failed :( ' + err.message);
         this.isLoading.set(false);
         this.hasError.set(true);
+      },
+    });
+  }
+
+  showNotification(message: string, type: 'success' | 'error'): void {
+    const id = ++this.toastId;
+
+    this.notifications.update((toasts) => [...toasts, { id, message, type }]);
+
+    setTimeout(() => {
+      this.notifications.update((toasts) => toasts.filter((toast) => toast.id !== id));
+    }, 3000);
+  }
+
+  addToCart(productId: number): void {
+    this.addingToCartId.set(productId);
+
+    this.cartService.postProduct(productId, 1).subscribe({
+      next: () => {
+        this.addingToCartId.set(null);
+        this.showNotification('Product added to cart!', 'success');
+      },
+      error: () => {
+        this.addingToCartId.set(null);
+        this.showNotification("Couldn't add product to cart.", 'error');
       },
     });
   }

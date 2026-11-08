@@ -1,4 +1,15 @@
 <section class="products">
+  <div class="toast-container" aria-live="polite">
+    @for (toast of notifications(); track toast.id) {
+      <div
+        class="toast"
+        [class.toast--success]="toast.type === 'success'"
+        [class.toast--error]="toast.type === 'error'"
+      >
+        {{ toast.message }}
+      </div>
+    }
+  </div>
   <div class="products-header">
     <h2>Our Products</h2>
     <p>Explore our latest tech products.</p>
@@ -61,8 +72,13 @@
                 Details
               </button>
 
-              <button type="button" class="cart-btn" [disabled]="product.stock === 0">
-                Add to cart
+              <button
+                type="button"
+                class="cart-btn"
+                [disabled]="product.stock === 0 || addingToCartId() === product.id"
+                (click)="addToCart(product.id)"
+              >
+                {{ addingToCartId() === product.id ? 'Adding...' : 'Add to cart' }}
               </button>
             </div>
           </div>

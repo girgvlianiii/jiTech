@@ -29,7 +29,6 @@ export class Cart implements OnInit {
     this.cartService.getCart(this.currentPage()).subscribe({
       next: (res) => {
         this.isLoading.set(false);
-        this.hasError.set(false);
         this.cart.set(res);
         this.totalPages.set(res.data.totalPages);
         this.hasMore.set(res.data.hasMore);
@@ -38,7 +37,58 @@ export class Cart implements OnInit {
         this.hasError.set(true);
         this.isLoading.set(false);
         this.errorMessage.set("We couldn't load your cart. Please try again.");
-        console.error('Fetching cart failed :( ' + err.message);
+        console.error('Fetching cart failed:', err);
+      },
+    });
+  }
+
+  updateQuantity(itemId: number, quantity: number): void {
+    this.cartService.putProduct(itemId, quantity).subscribe({
+      next: () => {
+        this.cart.update((cart) => {
+          if (!cart) return null;
+
+          return {
+            ...cart,
+            data: {
+              ...cart.data,
+              items: cart.data.items.map((item) =>
+                item.id === itemId
+                  ? {
+                      ...item,
+                      quantity,
+                      totalPrice: item.price * quantity,
+                    }
+                  : item,
+              ),
+            },
+          };
+        });
+      },
+      error: (err) => {
+        console.error('Failed to update quantity:', err);
+      },
+    });
+  }
+
+  removeItem(itemId: number): void {
+    this.cartService.removeProduct(itemId).subscribe({
+      next: () => {
+        this.cart.update((cart) => {
+          if (!cart) return null;
+
+          return {
+            ...cart,
+            data: {
+              ...cart.data,
+              items: cart.data.items.filter((item) => item.id !== itemId),
+              totalCount: cart.data.totalCount - 1,
+            },
+          };
+        });
+      },
+      error: (err) => {
+        console.error('Failed to remove item:', err);
       },
     });
   }

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { CartResponse } from '../models/cart-models';
+import { AddToCartResponse, CartResponse } from '../models/cart-models';
 import { TokenService } from './token-service';
 
 @Injectable({
@@ -23,6 +23,52 @@ export class CartService {
         Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
       },
       params,
+    });
+  }
+
+  postProduct(productId: number, quantity: number): Observable<AddToCartResponse> {
+    return this.http.post<AddToCartResponse>(
+      `${this.baseUrl}/cart/add-to-cart`,
+      {
+        productId,
+        quantity,
+      },
+      {
+        headers: {
+          accept: '*/*',
+          'X-STEP-KEY': this.stepKey,
+          Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
+          'Content-Type': 'application/json',
+        },
+      },
+    );
+  }
+
+  putProduct(itemId: number, quantity: number): Observable<AddToCartResponse> {
+    return this.http.put<AddToCartResponse>(
+      `${this.baseUrl}/cart/edit-quantity`,
+      {
+        itemId,
+        quantity,
+      },
+      {
+        headers: {
+          accept: '*/*',
+          'X-STEP-KEY': this.stepKey,
+          Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
+          'Content-Type': 'application/json',
+        },
+      },
+    );
+  }
+
+  removeProduct(itemId: number): Observable<AddToCartResponse> {
+    return this.http.delete<AddToCartResponse>(`${this.baseUrl}/cart/remove-from-cart/${itemId}`, {
+      headers: {
+        accept: '*/*',
+        'X-STEP-KEY': this.stepKey,
+        Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
+      },
     });
   }
 }
