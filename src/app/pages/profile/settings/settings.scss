@@ -1,0 +1,218 @@
+.account-settings {
+  width: 100%;
+  animation: fadeIn 0.4s ease both;
+
+  &__heading {
+    margin-bottom: 36px;
+
+    h2 {
+      margin: 8px 0;
+      color: var(--text-primary);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  }
+
+  &__eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  &__danger {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid rgba(220, 85, 85, 0.25);
+    border-radius: 12px;
+    background: rgba(220, 85, 85, 0.04);
+  }
+
+  &__danger-icon,
+  &__dialog-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: rgba(220, 85, 85, 0.12);
+    color: #dc5555;
+    font-size: 18px;
+  }
+
+  &__danger-content {
+    h3 {
+      margin: 2px 0 10px;
+      color: var(--text-primary);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    p {
+      max-width: 440px;
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+  &__delete-button,
+  &__confirm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 8px;
+    background: #dc5555;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: #c74343;
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+  }
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease both;
+  }
+
+  &__dialog {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    h3 {
+      margin: 20px 0 10px;
+      color: var(--text-primary);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    > p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+  &__error {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(220, 85, 85, 0.1);
+    color: #dc5555;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  &__dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  &__cancel-button {
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .account-settings {
+    &__heading {
+      margin-bottom: 28px;
+
+      h2 {
+        font-size: 21px;
+      }
+    }
+
+    &__danger {
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    &__dialog {
+      padding: 24px;
+    }
+
+    &__dialog-actions {
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

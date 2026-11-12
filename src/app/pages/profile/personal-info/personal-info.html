@@ -1,0 +1,266 @@
+
+<div class="personal-info">
+
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="personal-info__state">
+      <span class="personal-info__loader"></span>
+      <p>Loading your profile...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @else if (hasError()) {
+    <div class="personal-info__state personal-info__state--error">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <h2>Something went wrong</h2>
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="getUser()">Try Again</button>
+    </div>
+  }
+
+  <!-- User Information -->
+  @else if (user(); as currentUser) {
+
+    <div class="personal-info__section-header">
+      <div>
+        <h2>Personal Information</h2>
+        <p>View and manage your personal details.</p>
+      </div>
+
+      <span class="personal-info__role">{{ currentUser.role }}</span>
+    </div>
+
+    <!-- Notification -->
+    @if (saveMessage()) {
+      <div
+        class="personal-info__notice"
+        [class.personal-info__notice--error]="saveMessage()?.includes('Failed')"
+      >
+        <i
+          [class]="saveMessage()?.includes('Failed')
+            ? 'fa-solid fa-circle-exclamation'
+            : 'fa-solid fa-circle-check'"
+        ></i>
+        {{ saveMessage() }}
+      </div>
+    }
+
+    <div class="personal-info__card">
+
+      @if (!isEditing()) {
+
+        <!-- VIEW MODE -->
+        <div class="personal-info__identity">
+          <div class="personal-info__avatar">
+            @if (currentUser.details?.pictureUrl) {
+              <img
+                [src]="currentUser.details.pictureUrl"
+                [alt]="currentUser.firstName + ' profile picture'"
+              />
+            } @else {
+              <i class="fa-regular fa-user"></i>
+            }
+          </div>
+
+          <div class="personal-info__identity-text">
+            <h3>{{ currentUser.firstName }} {{ currentUser.lastName }}</h3>
+            <p>{{ currentUser.email }}</p>
+          </div>
+        </div>
+
+        <div class="personal-info__divider"></div>
+
+        <div class="personal-info__details">
+
+          <div class="personal-info__field">
+            <span>First Name</span>
+            <p>{{ currentUser.firstName || 'Not provided' }}</p>
+          </div>
+
+          <div class="personal-info__field">
+            <span>Last Name</span>
+            <p>{{ currentUser.lastName || 'Not provided' }}</p>
+          </div>
+
+          <div class="personal-info__field">
+            <span>Email Address</span>
+            <p>{{ currentUser.email || 'Not provided' }}</p>
+          </div>
+
+          <div class="personal-info__field">
+            <span>Phone Number</span>
+            <p>{{ currentUser.details?.phoneNumber || 'Not provided' }}</p>
+          </div>
+
+          <div class="personal-info__field">
+            <span>Address</span>
+            <p>{{ currentUser.details?.address || 'Not provided' }}</p>
+          </div>
+
+          <div class="personal-info__field">
+            <span>Date of Birth</span>
+            <p>
+              {{ currentUser.details?.dob
+                ? (currentUser.details.dob | date: 'MMMM d, y')
+                : 'Not provided' }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="personal-info__actions">
+          <button
+            type="button"
+            class="personal-info__edit-btn"
+            (click)="startEditing()"
+          >
+            <i class="fa-regular fa-pen-to-square"></i>
+            Edit Profile
+          </button>
+        </div>
+
+      } @else {
+
+        <!-- EDIT MODE -->
+        <form
+          class="personal-info__form"
+          [formGroup]="editForm"
+          (ngSubmit)="saveProfile()"
+        >
+
+          <div class="personal-info__form-header">
+            <div>
+              <h3>Edit Personal Information</h3>
+              <p>Update your account details below.</p>
+            </div>
+
+            <span class="personal-info__edit-label">EDITING</span>
+          </div>
+
+          <div class="personal-info__divider"></div>
+
+          <div class="personal-info__form-grid">
+
+            <!-- First Name -->
+            <div class="personal-info__input-group">
+              <label for="firstName">First Name</label>
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                placeholder="Enter first name"
+              />
+
+              @if (editForm.controls.firstName.touched && editForm.controls.firstName.invalid) {
+                <small>First name is required.</small>
+              }
+            </div>
+
+            <!-- Last Name -->
+            <div class="personal-info__input-group">
+              <label for="lastName">Last Name</label>
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                placeholder="Enter last name"
+              />
+
+              @if (editForm.controls.lastName.touched && editForm.controls.lastName.invalid) {
+                <small>Last name is required.</small>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="personal-info__input-group">
+              <label for="email">Email Address</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Enter email address"
+              />
+
+              @if (editForm.controls.email.touched && editForm.controls.email.invalid) {
+                <small>Please enter a valid email address.</small>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="personal-info__input-group">
+              <label for="phoneNumber">Phone Number</label>
+              <input
+                id="phoneNumber"
+                type="tel"
+                formControlName="phoneNumber"
+                placeholder="Enter phone number"
+              />
+            </div>
+
+            <!-- Address -->
+            <div class="personal-info__input-group">
+              <label for="address">Address</label>
+              <input
+                id="address"
+                type="text"
+                formControlName="address"
+                placeholder="Enter your address"
+              />
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="personal-info__input-group">
+              <label for="dateOfBirth">Date of Birth</label>
+              <input
+                id="dateOfBirth"
+                type="date"
+                formControlName="dateOfBirth"
+              />
+            </div>
+
+            <!-- Picture URL -->
+            <div class="personal-info__input-group personal-info__input-group--full">
+              <label for="pictureUrl">Profile Picture URL</label>
+              <input
+                id="pictureUrl"
+                type="url"
+                formControlName="pictureUrl"
+                placeholder="Enter image URL"
+              />
+            </div>
+
+          </div>
+
+          <div class="personal-info__actions">
+
+            <button
+              type="button"
+              class="personal-info__cancel-btn"
+              (click)="cancelEditing()"
+              [disabled]="isSaving()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="personal-info__save-btn"
+              [disabled]="isSaving()"
+            >
+              @if (isSaving()) {
+                <span class="personal-info__button-loader"></span>
+                Saving...
+              } @else {
+                <i class="fa-solid fa-check"></i>
+                Save Changes
+              }
+            </button>
+
+          </div>
+        </form>
+      }
+
+    </div>
+  }
+</div>

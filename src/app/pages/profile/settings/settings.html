@@ -1,0 +1,90 @@
+<section class="account-settings">
+  <header class="account-settings__heading">
+    <span class="account-settings__eyebrow">PREFERENCES</span>
+    <h2>Account Settings</h2>
+    <p>Manage your account and its security.</p>
+  </header>
+
+  <div class="account-settings__danger">
+    <div class="account-settings__danger-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <div class="account-settings__danger-content">
+      <h3>Delete Account</h3>
+
+      <p>
+        Permanently delete your account and associated profile information.
+        This action cannot be undone.
+      </p>
+
+      <button
+        type="button"
+        class="account-settings__delete-button"
+        (click)="openConfirmation()"
+      >
+        <i class="fa-regular fa-trash-can"></i>
+        Delete Account
+      </button>
+    </div>
+  </div>
+
+  @if (showConfirmation()) {
+    <div
+      class="account-settings__overlay"
+      (click)="closeConfirmation()"
+    >
+      <div
+        class="account-settings__dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-title"
+        aria-describedby="delete-description"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="account-settings__dialog-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h3 id="delete-title">Delete your account?</h3>
+
+        <p id="delete-description">
+          Are you sure you want to permanently delete your account?
+          You won't be able to undo this action.
+        </p>
+
+        @if (errorMessage()) {
+          <div class="account-settings__error" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <div class="account-settings__dialog-actions">
+          <button
+            type="button"
+            class="account-settings__cancel-button"
+            (click)="closeConfirmation()"
+            [disabled]="isDeleting()"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="account-settings__confirm-button"
+            (click)="deleteAccount()"
+            [disabled]="isDeleting()"
+          >
+            @if (isDeleting()) {
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Deleting...
+            } @else {
+              Delete Permanently
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

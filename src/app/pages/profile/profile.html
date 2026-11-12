@@ -1,0 +1,56 @@
+
+<section class="profile">
+  <div class="container profile__container">
+
+    <!-- Page Header -->
+    <header class="profile__header">
+      <span class="profile__eyebrow">MY ACCOUNT</span>
+      <h1>Welcome back.</h1>
+      <p>Manage your personal information and account settings.</p>
+    </header>
+
+    <div class="profile__layout">
+
+      <!-- Sidebar -->
+      <aside class="profile__sidebar">
+        <div class="profile__sidebar-heading">
+          <span>ACCOUNT</span>
+        </div>
+
+        <nav class="profile__nav">
+
+          <a
+            routerLink="/profile"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="fa-regular fa-user"></i>
+            <span>Personal Information</span>
+          </a>
+
+          <a routerLink="/profile/password" routerLinkActive="active">
+            <i class="fa-solid fa-lock"></i>
+            <span>Change Password</span>
+          </a>
+
+          <a routerLink="/profile/orders" routerLinkActive="active">
+            <i class="fa-solid fa-box"></i>
+            <span>My Orders</span>
+          </a>
+
+          <a routerLink="/profile/settings" routerLinkActive="active">
+            <i class="fa-solid fa-gear"></i>
+            <span>Account Settings</span>
+          </a>
+
+        </nav>
+      </aside>
+
+      <!-- Child Pages Render Here -->
+      <main class="profile__content">
+        <router-outlet></router-outlet>
+      </main>
+
+    </div>
+  </div>
+</section>

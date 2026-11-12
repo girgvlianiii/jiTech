@@ -54,6 +54,26 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/cart/cart').then((p) => p.Cart),
     canActivate: [authGuard],
   },
+  {
+    path: 'profile',
+    loadComponent: () => import('./pages/profile/profile').then((p) => p.Profile),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/profile/personal-info/personal-info').then((p) => p.PersonalInfo),
+      },
+      {
+        path: 'password',
+        loadComponent: () => import('./pages/profile/password/password').then((p) => p.Password),
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./pages/profile/settings/settings').then((p) => p.Settings),
+      },
+    ],
+  },
 
   {
     path: '**',

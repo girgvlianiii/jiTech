@@ -1,0 +1,164 @@
+.profile {
+  min-height: 80vh;
+  padding: 64px 0 96px;
+  animation: fadeIn 0.5s ease both;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  // Page Header
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--text-primary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+  }
+
+  &__eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary);
+  }
+
+  // Main Layout
+  &__layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  // Sidebar
+  &__sidebar {
+    padding: 24px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    position: sticky;
+    top: 100px;
+  }
+
+  &__sidebar-heading {
+    padding: 0 12px;
+    margin-bottom: 18px;
+
+    span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.2s ease;
+
+      i {
+        width: 18px;
+        font-size: 15px;
+        text-align: center;
+      }
+
+      &:hover {
+        background: var(--surface-hover);
+        color: var(--text-primary);
+      }
+
+      &.active {
+        background: var(--primary-light);
+        color: var(--primary);
+        font-weight: 600;
+      }
+    }
+  }
+
+  // Child Page Container
+  &__content {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 900px) {
+  .profile {
+    &__layout {
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  .profile {
+    padding: 40px 0 64px;
+
+    &__container {
+      gap: 28px;
+    }
+
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__sidebar {
+      position: static;
+      padding: 16px;
+    }
+
+    &__nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .profile {
+    &__nav {
+      grid-template-columns: 1fr;
+    }
+  }
+}
