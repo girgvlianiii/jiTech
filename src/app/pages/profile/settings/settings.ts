@@ -18,6 +18,9 @@ export class Settings {
   isDeleting = signal(false);
   errorMessage = signal<string | null>(null);
 
+  showLogoutConfirmation = signal(false);
+
+  // Delete Account
   openConfirmation(): void {
     this.errorMessage.set(null);
     this.showConfirmation.set(true);
@@ -45,10 +48,22 @@ export class Settings {
         console.error('Failed to delete account:', error);
 
         this.isDeleting.set(false);
-        this.errorMessage.set(
-          'Failed to delete your account. Please try again.',
-        );
+        this.errorMessage.set('Failed to delete your account. Please try again.');
       },
     });
+  }
+
+  // Log Out
+  openLogoutConfirmation(): void {
+    this.showLogoutConfirmation.set(true);
+  }
+
+  closeLogoutConfirmation(): void {
+    this.showLogoutConfirmation.set(false);
+  }
+
+  logout(): void {
+    this.tokenService.clearTokens();
+    this.router.navigate(['/']);
   }
 }

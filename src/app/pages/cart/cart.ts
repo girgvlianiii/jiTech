@@ -1,3 +1,4 @@
+
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CartService } from '../../core/services/cart-service';
 import { CartResponse } from '../../core/models/cart-models';
@@ -14,12 +15,19 @@ export class Cart implements OnInit {
   private cartService = inject(CartService);
 
   cart = signal<CartResponse | null>(null);
+
   isLoading = signal<boolean>(false);
   hasError = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
+
   currentPage = signal<number>(1);
   hasMore = signal<boolean>(false);
   totalPages = signal<number>(0);
+
+  // Checkout
+  isCheckingOut = signal<boolean>(false);
+  checkoutSuccess = signal<string | null>(null);
+  checkoutError = signal<string | null>(null);
 
   getCart(): void {
     this.isLoading.set(true);
@@ -93,6 +101,36 @@ export class Cart implements OnInit {
     });
   }
 
+  checkout(): void {
+    if (this.isCheckingOut() || !this.cart()?.data?.items?.length) return;
+
+    this.isCheckingOut.set(true);
+    this.checkoutSuccess.set(null);
+    this.checkoutError.set(null);
+
+    this.cartService.checkout().subscribe({
+      next: (res) => {
+        this.checkoutSuccess.set(
+          `${res.message}. ${res.itemCount} items checked out successfully.`,
+        );
+
+        this.isCheckingOut.set(false);
+
+        this.currentPage.set(1);
+        this.getCart();
+      },
+      error: (err) => {
+        console.error('Checkout failed:', err);
+
+        this.checkoutError.set(
+          'Checkout failed. Please try again.',
+        );
+
+        this.isCheckingOut.set(false);
+      },
+    });
+  }
+
   previousPage(): void {
     if (this.currentPage() <= 1) return;
 
@@ -108,7 +146,12 @@ export class Cart implements OnInit {
   }
 
   getSubtotal(): number {
-    return this.cart()?.data.items.reduce((total, item) => total + item.totalPrice, 0) ?? 0;
+    return (
+      this.cart()?.data.items.reduce(
+        (total, item) => total + item.totalPrice,
+        0,
+      ) ?? 0
+    );
   }
 
   ngOnInit(): void {

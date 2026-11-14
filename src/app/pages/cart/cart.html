@@ -12,6 +12,23 @@
       }
     </header>
 
+    @if (checkoutSuccess()) {
+      <div class="cart-checkout-success" role="status">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+          <strong>Checkout successful!</strong>
+          <p>{{ checkoutSuccess() }}</p>
+        </div>
+      </div>
+    }
+
+    @if (checkoutError()) {
+      <div class="cart-checkout-error" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ checkoutError() }}
+      </div>
+    }
+
     @if (isLoading()) {
       <div class="cart-message">
         <div class="cart-message__spinner"></div>
@@ -90,7 +107,12 @@
                   {{ item.totalPrice | currency: 'GEL' : 'symbol' : '1.2-2' }}
                 </span>
 
-                <button type="button" class="cart-item__remove" aria-label="Remove item" (click)="removeItem(item.id)">
+                <button
+                  type="button"
+                  class="cart-item__remove"
+                  aria-label="Remove item"
+                  (click)="removeItem(item.id)"
+                >
                   <i class="fa-regular fa-trash-can"></i>
                   Remove
                 </button>
@@ -149,9 +171,19 @@
             </strong>
           </div>
 
-          <button type="button" class="cart-button cart-button--primary" disabled>
-            Proceed to checkout
-            <i class="fa-solid fa-arrow-right"></i>
+          <button
+            type="button"
+            class="cart-button cart-button--primary"
+            [disabled]="isCheckingOut()"
+            (click)="checkout()"
+          >
+            @if (isCheckingOut()) {
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Processing...
+            } @else {
+              Proceed to checkout
+              <i class="fa-solid fa-arrow-right"></i>
+            }
           </button>
 
           <a routerLink="/shop" class="cart-summary__continue">

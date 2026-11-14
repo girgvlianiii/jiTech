@@ -38,3 +38,8 @@ export interface AddToCartResponse {
     email: string;
   };
 }
+
+export interface CheckoutResponse {
+  message: string;
+  itemCount: number;
+}

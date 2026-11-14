@@ -2,11 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../../core/services/product-service';
 import { ProductDetailsModel } from '../../core/models/product-model';
-import { CurrencyPipe, KeyValuePipe } from '@angular/common';
+import { CurrencyPipe, DecimalPipe, KeyValuePipe } from '@angular/common';
 
 @Component({
   selector: 'app-product-details',
-  imports: [RouterLink, CurrencyPipe, KeyValuePipe],
+  imports: [RouterLink, CurrencyPipe, KeyValuePipe, DecimalPipe],
   templateUrl: './product-details.html',
   styleUrl: './product-details.scss',
 })

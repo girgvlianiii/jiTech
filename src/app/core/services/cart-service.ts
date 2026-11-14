@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
 import { Observable } from 'rxjs';
-import { AddToCartResponse, CartResponse } from '../models/cart-models';
+import { AddToCartResponse, CartResponse, CheckoutResponse } from '../models/cart-models';
 import { TokenService } from './token-service';
 
 @Injectable({
@@ -13,7 +13,6 @@ export class CartService {
   private http = inject(HttpClient);
   private readonly baseUrl = environment.baseApiUrl;
   private readonly stepKey = environment.stepKey;
-
 
   getCart(page: number): Observable<CartResponse> {
     const params = new HttpParams().set('Take', 8).set('Page', page);
@@ -65,6 +64,16 @@ export class CartService {
 
   removeProduct(itemId: number): Observable<AddToCartResponse> {
     return this.http.delete<AddToCartResponse>(`${this.baseUrl}/cart/remove-from-cart/${itemId}`, {
+      headers: {
+        accept: '*/*',
+        'X-STEP-KEY': this.stepKey,
+        Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
+      },
+    });
+  }
+
+  checkout(): Observable<CheckoutResponse> {
+    return this.http.post<CheckoutResponse>(`${this.baseUrl}/users/checkout`, null, {
       headers: {
         accept: '*/*',
         'X-STEP-KEY': this.stepKey,

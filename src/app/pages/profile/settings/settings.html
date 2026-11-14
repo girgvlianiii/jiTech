@@ -5,6 +5,27 @@
     <p>Manage your account and its security.</p>
   </header>
 
+  <div class="account-settings__logout">
+    <div class="account-settings__logout-icon">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    </div>
+
+    <div class="account-settings__logout-content">
+      <h3>Log Out</h3>
+
+      <p>Sign out of your jiTech account on this device. You can log back in anytime.</p>
+
+      <button
+        type="button"
+        class="account-settings__logout-button"
+        (click)="openLogoutConfirmation()"
+      >
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Log Out
+      </button>
+    </div>
+  </div>
+
   <div class="account-settings__danger">
     <div class="account-settings__danger-icon">
       <i class="fa-solid fa-triangle-exclamation"></i>
@@ -14,15 +35,11 @@
       <h3>Delete Account</h3>
 
       <p>
-        Permanently delete your account and associated profile information.
-        This action cannot be undone.
+        Permanently delete your account and associated profile information. This action cannot be
+        undone.
       </p>
 
-      <button
-        type="button"
-        class="account-settings__delete-button"
-        (click)="openConfirmation()"
-      >
+      <button type="button" class="account-settings__delete-button" (click)="openConfirmation()">
         <i class="fa-regular fa-trash-can"></i>
         Delete Account
       </button>
@@ -30,10 +47,7 @@
   </div>
 
   @if (showConfirmation()) {
-    <div
-      class="account-settings__overlay"
-      (click)="closeConfirmation()"
-    >
+    <div class="account-settings__overlay" (click)="closeConfirmation()">
       <div
         class="account-settings__dialog"
         role="alertdialog"
@@ -49,8 +63,8 @@
         <h3 id="delete-title">Delete your account?</h3>
 
         <p id="delete-description">
-          Are you sure you want to permanently delete your account?
-          You won't be able to undo this action.
+          Are you sure you want to permanently delete your account? You won't be able to undo this
+          action.
         </p>
 
         @if (errorMessage()) {
@@ -82,6 +96,41 @@
             } @else {
               Delete Permanently
             }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showLogoutConfirmation()) {
+    <div class="account-settings__overlay" (click)="closeLogoutConfirmation()">
+      <div
+        class="account-settings__dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="logout-title"
+        aria-describedby="logout-description"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="account-settings__logout-dialog-icon">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </div>
+
+        <h3 id="logout-title">Log out?</h3>
+
+        <p id="logout-description">Are you sure you want to log out of your jiTech account?</p>
+
+        <div class="account-settings__dialog-actions">
+          <button
+            type="button"
+            class="account-settings__cancel-button"
+            (click)="closeLogoutConfirmation()"
+          >
+            Cancel
+          </button>
+
+          <button type="button" class="account-settings__logout-confirm-button" (click)="logout()">
+            Log Out
           </button>
         </div>
       </div>

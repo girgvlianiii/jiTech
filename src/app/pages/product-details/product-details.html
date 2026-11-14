@@ -52,7 +52,7 @@
 
         <div class="product-details__rating">
           <span>★</span>
-          {{ product.rating }}
+          {{ product.rating | number: '1.1-1'}}
         </div>
 
         <p class="product-details__description">
