@@ -8,6 +8,7 @@ import {
   KeyValuePipe,
 } from '@angular/common';
 
+import { TokenService } from '../../core/services/token-service';
 import { ProductService } from '../../core/services/product-service';
 import { ReviewsService } from '../../core/services/reviews-service';
 
@@ -31,6 +32,8 @@ export class ProductDetails implements OnInit {
   private productService = inject(ProductService);
   private reviewsService = inject(ReviewsService);
 
+  readonly tokenService = inject(TokenService);
+
   // Product
   product = signal<ProductDetailsModel | undefined>(undefined);
   isLoading = signal<boolean>(true);
@@ -42,11 +45,36 @@ export class ProductDetails implements OnInit {
   reviewsLoading = signal<boolean>(false);
   reviewsError = signal<boolean>(false);
 
+  ratingOptions = [1, 2, 3, 4, 5];
+
   currentPage = signal<number>(1);
   hasMoreReviews = signal<boolean>(false);
   totalReviews = signal<number>(0);
 
+  // Current User
+  currentUserId = signal<number | null>(null);
+
+  // Submit Rating
+  selectedRating = signal<number>(0);
+  isSubmittingReview = signal<boolean>(false);
+  reviewActionError = signal<string | null>(null);
+  reviewActionSuccess = signal<string | null>(null);
+
+  // Edit Review
+  editingReviewId = signal<number | null>(null);
+  editingRating = signal<number>(0);
+  updatingReviewId = signal<number | null>(null);
+
+  // Delete Review
+  confirmingDeleteId = signal<number | null>(null);
+  deletingReviewId = signal<number | null>(null);
+
+  // Edit/Delete Feedback
+  reviewManagementError = signal<string | null>(null);
+
   ngOnInit(): void {
+    this.currentUserId.set(this.getCurrentUserId());
+
     this.route.params.subscribe((params) => {
       const id = Number(params['id']);
 
@@ -62,6 +90,14 @@ export class ProductDetails implements OnInit {
       this.hasMoreReviews.set(false);
       this.totalReviews.set(0);
       this.reviewsError.set(false);
+
+      // Reset review actions
+      this.selectedRating.set(0);
+      this.editingReviewId.set(null);
+      this.confirmingDeleteId.set(null);
+      this.reviewActionError.set(null);
+      this.reviewActionSuccess.set(null);
+      this.reviewManagementError.set(null);
 
       if (!Number.isInteger(id) || id <= 0) {
         this.hasError.set(true);
@@ -86,7 +122,90 @@ export class ProductDetails implements OnInit {
     });
   }
 
-  // Reviews
+  // Read the current user's ID from the JWT
+  private getCurrentUserId(): number | null {
+    const token = this.tokenService.getAccessToken();
+
+    if (!token) return null;
+
+    try {
+      const payload = token.split('.')[1];
+
+      if (!payload) return null;
+
+      const normalizedPayload = payload
+        .replace(/-/g, '+')
+        .replace(/_/g, '/');
+
+      const decodedPayload = atob(normalizedPayload);
+      const claims = JSON.parse(decodedPayload);
+
+      const userId =
+        claims['nameid'] ??
+        claims['sub'] ??
+        claims['userId'] ??
+        claims['user_id'] ??
+        claims['id'] ??
+        claims[
+          'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'
+        ];
+
+      const parsedId = Number(userId);
+
+      return Number.isInteger(parsedId) && parsedId > 0
+        ? parsedId
+        : null;
+    } catch (error) {
+      console.error('Could not read user ID from token:', error);
+      return null;
+    }
+  }
+
+  // Check if a review belongs to the current user
+  isOwnReview(review: Review): boolean {
+    const userId = this.currentUserId();
+
+    return userId !== null && review.user.id === userId;
+  }
+
+  // Submit Rating
+  submitRating(): void {
+    const productId = this.product()?.id;
+    const rating = this.selectedRating();
+
+    if (!productId || rating < 1 || rating > 5) return;
+    if (this.isSubmittingReview()) return;
+
+    this.isSubmittingReview.set(true);
+    this.reviewActionError.set(null);
+    this.reviewActionSuccess.set(null);
+
+    this.reviewsService.postReview(productId, rating).subscribe({
+      next: () => {
+        this.reviewActionSuccess.set(
+          'Your rating was submitted successfully!',
+        );
+
+        this.selectedRating.set(0);
+        this.isSubmittingReview.set(false);
+
+        this.currentPage.set(1);
+        this.loadReviews(productId);
+      },
+      error: (err) => {
+        console.error('Failed submitting review:', err);
+
+        this.reviewActionError.set(
+          err.error?.message ||
+            'Could not submit your rating. Please try again.',
+        );
+
+        this.isSubmittingReview.set(false);
+      },
+    });
+  }
+
+  // Load Reviews
   loadReviews(productId: number, loadMore: boolean = false): void {
     if (this.reviewsLoading()) return;
 
@@ -100,7 +219,7 @@ export class ProductDetails implements OnInit {
         const newReviews = res.data.items;
 
         this.reviews.update((current) =>
-          loadMore ? [...current, ...newReviews] : newReviews
+          loadMore ? [...current, ...newReviews] : newReviews,
         );
 
         this.currentPage.set(res.data.currentPage);
@@ -123,6 +242,112 @@ export class ProductDetails implements OnInit {
     if (productId) {
       this.loadReviews(productId, true);
     }
+  }
+
+  // Start Editing
+  startEdit(review: Review): void {
+    this.reviewManagementError.set(null);
+    this.confirmingDeleteId.set(null);
+
+    this.editingReviewId.set(review.id);
+    this.editingRating.set(review.rating);
+  }
+
+  // Cancel Editing
+  cancelEdit(): void {
+    this.editingReviewId.set(null);
+    this.editingRating.set(0);
+    this.reviewManagementError.set(null);
+  }
+
+  // Save Edited Review
+  saveEditedReview(review: Review): void {
+    const rating = this.editingRating();
+
+    if (rating < 1 || rating > 5) return;
+    if (this.updatingReviewId() !== null) return;
+
+    this.updatingReviewId.set(review.id);
+    this.reviewManagementError.set(null);
+
+    this.reviewsService.editReview(review.id, rating).subscribe({
+      next: () => {
+        this.reviews.update((current) =>
+          current.map((item) =>
+            item.id === review.id
+              ? { ...item, rating }
+              : item,
+          ),
+        );
+
+        this.editingReviewId.set(null);
+        this.editingRating.set(0);
+        this.updatingReviewId.set(null);
+      },
+      error: (err) => {
+        console.error('Failed editing review:', err);
+
+        this.reviewManagementError.set(
+          err.error?.message ||
+            'Could not update your rating. Please try again.',
+        );
+
+        this.updatingReviewId.set(null);
+      },
+    });
+  }
+
+  // Request Delete Confirmation
+  requestDelete(reviewId: number): void {
+    this.reviewManagementError.set(null);
+    this.editingReviewId.set(null);
+    this.confirmingDeleteId.set(reviewId);
+  }
+
+  // Cancel Delete
+  cancelDelete(): void {
+    this.confirmingDeleteId.set(null);
+    this.reviewManagementError.set(null);
+  }
+
+  // Confirm Delete
+  confirmDelete(review: Review): void {
+    if (this.deletingReviewId() !== null) return;
+
+    this.deletingReviewId.set(review.id);
+    this.reviewManagementError.set(null);
+
+    // API expects the review ID, despite Swagger naming it productId
+    this.reviewsService.deleteReview(review.id).subscribe({
+      next: () => {
+        this.reviews.update((current) =>
+          current.filter((item) => item.id !== review.id),
+        );
+
+        this.totalReviews.update((total) => Math.max(0, total - 1));
+
+        this.confirmingDeleteId.set(null);
+        this.deletingReviewId.set(null);
+
+        // Refresh the first page so pagination stays accurate
+        const productId = this.product()?.id;
+
+        if (productId) {
+          this.currentPage.set(1);
+          this.loadReviews(productId);
+        }
+      },
+      error: (err) => {
+        console.error('Failed deleting review:', err);
+
+        this.reviewManagementError.set(
+          err.error?.message ||
+            'Could not delete your rating. Please try again.',
+        );
+
+        this.deletingReviewId.set(null);
+      },
+    });
   }
 
   // Reviewer Helpers

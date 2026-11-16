@@ -1,177 +1,360 @@
 @if (isLoading()) {
-<section class="product-details__state">
-  <p>Loading product...</p>
-</section>
+  <section class="product-details__state">
+    <p>Loading product...</p>
+  </section>
 } @else if (hasError()) {
-<section class="product-details__state">
-  <h2>Something went wrong</h2>
-  <p>We couldn't load this product. Please try again.</p>
-</section>
+  <section class="product-details__state">
+    <h2>Something went wrong</h2>
+    <p>We couldn't load this product. Please try again.</p>
+  </section>
 } @else if (product(); as product) {
-<main class="product-details">
+  <main class="product-details">
+    <!-- Breadcrumb -->
+    <nav class="product-details__breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/shop">Shop</a>
+      <span>/</span>
+      <span>{{ product.category.name }}</span>
+    </nav>
 
-  <!-- Breadcrumb -->
-  <nav class="product-details__breadcrumb">
-    <a routerLink="/">Home</a>
-    <span>/</span>
-    <a routerLink="/shop">Shop</a>
-    <span>/</span>
-    <span>{{ product.category.name }}</span>
-  </nav>
+    <!-- Product Overview -->
+    <section class="product-details__overview">
+      <!-- Image Gallery -->
+      <div class="product-details__gallery">
+        <div class="product-details__main-image">
+          <img
+            [src]="selectedImage() || product.imageUrl"
+            [alt]="product.name"
+          />
+        </div>
 
-  <!-- Product Overview -->
-  <section class="product-details__overview">
-
-    <!-- Image Gallery -->
-    <div class="product-details__gallery">
-      <div class="product-details__main-image">
-        <img [src]="selectedImage() || product.imageUrl" [alt]="product.name" />
+        <div class="product-details__thumbnails">
+          @for (image of product.imageUrls; track image) {
+            <button
+              class="product-details__thumbnail"
+              type="button"
+              [class.active]="selectedImage() === image"
+              (click)="selectedImage.set(image)"
+            >
+              <img [src]="image" [alt]="product.name" />
+            </button>
+          }
+        </div>
       </div>
 
-      <div class="product-details__thumbnails">
-        @for (image of product.imageUrls; track image) {
-        <button class="product-details__thumbnail" type="button" [class.active]="selectedImage() === image"
-          (click)="selectedImage.set(image)">
-          <img [src]="image" [alt]="product.name" />
-        </button>
-        }
-      </div>
-    </div>
+      <!-- Product Information -->
+      <div class="product-details__info">
+        <span class="product-details__category">
+          {{ product.category.name }}
+        </span>
 
-    <!-- Product Information -->
-    <div class="product-details__info">
-      <span class="product-details__category">
-        {{ product.category.name }}
-      </span>
+        <h1>{{ product.name }}</h1>
 
-      <h1>{{ product.name }}</h1>
-
-      <p class="product-details__brand">
-        {{ product.brand }} · {{ product.model }}
-      </p>
-
-      <div class="product-details__rating">
-        <span>★</span>
-        {{ product.rating | number: '1.1-1' }}
-      </div>
-
-      <p class="product-details__description">
-        {{ product.description }}
-      </p>
-
-      <div class="product-details__price">
-        {{ product.price | currency: 'GEL' : 'symbol-narrow' }}
-      </div>
-
-      <div class="product-details__stock">
-        @if (product.stock > 0) {
-        <span>In stock ({{ product.stock }} available)</span>
-        } @else {
-        <span>Currently unavailable</span>
-        }
-      </div>
-
-      <button class="product-details__add-to-cart" type="button" [disabled]="product.stock <= 0">
-        Add to Cart
-      </button>
-    </div>
-  </section>
-
-  <!-- Product Specifications -->
-  <section class="product-details__specifications">
-    <h2>Specifications</h2>
-
-    <div class="product-details__spec-list">
-      @for (spec of product.specifications | keyvalue; track spec.key) {
-      <div class="product-details__spec-item">
-        <span>{{ spec.key }}</span>
-        <span>{{ spec.value }}</span>
-      </div>
-      }
-    </div>
-  </section>
-
-  <!-- Customer Reviews -->
-  <section class="product-details__reviews">
-    <div class="product-details__reviews-header">
-      <div>
-        <h2>Customer Reviews</h2>
-        <p>
-          {{ totalReviews() }}
-          {{ totalReviews() === 1 ? 'review' : 'reviews' }}
+        <p class="product-details__brand">
+          {{ product.brand }} · {{ product.model }}
         </p>
-      </div>
-    </div>
 
-    @if (reviewsLoading() && reviews().length === 0) {
-    <div class="product-details__reviews-state">
-      <p>Loading reviews...</p>
-    </div>
-    } @else if (reviewsError() && reviews().length === 0) {
-    <div class="product-details__reviews-state">
-      <p>Couldn't load reviews. Please try again.</p>
+        <div class="product-details__rating">
+          <span>★</span>
+          {{ product.rating | number: '1.1-1' }}
+        </div>
 
-      <button type="button" (click)="loadReviews(product.id)">
-        Try again
-      </button>
-    </div>
-    } @else if (reviews().length === 0) {
-    <div class="product-details__reviews-state">
-      <p>No reviews yet. Be the first to rate this product!</p>
-    </div>
-    } @else {
-    <div class="product-details__reviews-list">
-      @for (review of reviews(); track review.id) {
-      <article class="product-details__review">
+        <p class="product-details__description">
+          {{ product.description }}
+        </p>
 
-        <div class="product-details__review-avatar">
-          @if (review.user.details.pictureUrl) {
-          <img [src]="review.user.details.pictureUrl" [alt]="getReviewerName(review)" />
+        <div class="product-details__price">
+          {{ product.price | currency: 'GEL' : 'symbol-narrow' }}
+        </div>
+
+        <div class="product-details__stock">
+          @if (product.stock > 0) {
+            <span>In stock ({{ product.stock }} available)</span>
           } @else {
-          <span>{{ getReviewerInitials(review) }}</span>
+            <span>Currently unavailable</span>
           }
         </div>
 
-        <div class="product-details__review-content">
-          <div class="product-details__review-top">
-            <div class="product-details__review-user">
-              <h3>{{ getReviewerName(review) }}</h3>
+        <button
+          class="product-details__add-to-cart"
+          type="button"
+          [disabled]="product.stock <= 0"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </section>
 
-              <span>
-                {{ review.createdAt | date: 'mediumDate' }}
-              </span>
-            </div>
+    <!-- Product Specifications -->
+    <section class="product-details__specifications">
+      <h2>Specifications</h2>
 
-            <div class="product-details__review-rating">
-              @for (star of [1, 2, 3, 4, 5]; track star) {
-              <span [class.active]="star <= review.rating">
-                ★
-              </span>
-              }
-            </div>
+      <div class="product-details__spec-list">
+        @for (spec of product.specifications | keyvalue; track spec.key) {
+          <div class="product-details__spec-item">
+            <span>{{ spec.key }}</span>
+            <span>{{ spec.value }}</span>
           </div>
+        }
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="product-details__reviews">
+      <div class="product-details__reviews-header">
+        <div>
+          <h2>Customer Reviews</h2>
+          <p>
+            {{ totalReviews() }}
+            {{ totalReviews() === 1 ? 'review' : 'reviews' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Rating Form -->
+      @if (tokenService.isAuthenticated()) {
+        <div class="product-details__rating-form">
+          <div class="product-details__rating-form-header">
+            <h3>Rate this product</h3>
+            <p>How would you rate your experience?</p>
+          </div>
+
+          <div class="product-details__rating-picker">
+            @for (star of ratingOptions; track star) {
+              <button
+                type="button"
+                class="product-details__rating-star"
+                [class.active]="star <= selectedRating()"
+                [attr.aria-label]="'Rate ' + star + ' out of 5'"
+                [disabled]="isSubmittingReview()"
+                (click)="selectedRating.set(star)"
+              >
+                ★
+              </button>
+            }
+
+            <span>
+              {{
+                selectedRating() > 0
+                  ? selectedRating() + ' / 5'
+                  : 'Select a rating'
+              }}
+            </span>
+          </div>
+
+          @if (reviewActionError()) {
+            <p class="product-details__review-message error">
+              {{ reviewActionError() }}
+            </p>
+          }
+
+          @if (reviewActionSuccess()) {
+            <p class="product-details__review-message success">
+              {{ reviewActionSuccess() }}
+            </p>
+          }
+
+          <button
+            type="button"
+            class="product-details__submit-rating"
+            [disabled]="selectedRating() === 0 || isSubmittingReview()"
+            (click)="submitRating()"
+          >
+            {{ isSubmittingReview() ? 'Submitting...' : 'Submit Rating' }}
+          </button>
+        </div>
+      } @else {
+        <div class="product-details__rating-login">
+          <p>Sign in to leave a rating for this product.</p>
+        </div>
+      }
+
+      @if (reviewManagementError()) {
+        <p class="product-details__review-message error">
+          {{ reviewManagementError() }}
+        </p>
+      }
+
+      <!-- Reviews States -->
+      @if (reviewsLoading() && reviews().length === 0) {
+        <div class="product-details__reviews-state">
+          <p>Loading reviews...</p>
+        </div>
+      } @else if (reviewsError() && reviews().length === 0) {
+        <div class="product-details__reviews-state">
+          <p>Couldn't load reviews. Please try again.</p>
+          <button type="button" (click)="loadReviews(product.id)">
+            Try again
+          </button>
+        </div>
+      } @else if (reviews().length === 0) {
+        <div class="product-details__reviews-state">
+          <p>No reviews yet. Be the first to rate this product!</p>
+        </div>
+      } @else {
+        <!-- Reviews List -->
+        <div class="product-details__reviews-list">
+          @for (review of reviews(); track review.id) {
+            <article class="product-details__review">
+              <div class="product-details__review-avatar">
+                @if (review.user.details.pictureUrl) {
+                  <img
+                    [src]="review.user.details.pictureUrl"
+                    [alt]="getReviewerName(review)"
+                  />
+                } @else {
+                  <span>{{ getReviewerInitials(review) }}</span>
+                }
+              </div>
+
+              <div class="product-details__review-content">
+                <div class="product-details__review-top">
+                  <div class="product-details__review-user">
+                    <h3>{{ getReviewerName(review) }}</h3>
+                    <span>
+                      {{ review.createdAt | date: 'mediumDate' }}
+                    </span>
+                  </div>
+
+                  @if (editingReviewId() === review.id) {
+                    <!-- Inline Edit Rating -->
+                    <div class="product-details__review-edit-rating">
+                      @for (star of ratingOptions; track star) {
+                        <button
+                          type="button"
+                          class="product-details__rating-star"
+                          [class.active]="star <= editingRating()"
+                          [attr.aria-label]="'Set rating to ' + star"
+                          [disabled]="updatingReviewId() === review.id"
+                          (click)="editingRating.set(star)"
+                        >
+                          ★
+                        </button>
+                      }
+                    </div>
+                  } @else {
+                    <!-- Display Rating -->
+                    <div class="product-details__review-rating">
+                      @for (star of ratingOptions; track star) {
+                        <span [class.active]="star <= review.rating">★</span>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <!-- Owner Actions -->
+                @if (isOwnReview(review)) {
+                  @if (editingReviewId() === review.id) {
+                    <div class="product-details__review-edit-actions">
+                      <button
+                        type="button"
+                        class="product-details__review-action save"
+                        [disabled]="
+                          updatingReviewId() === review.id ||
+                          editingRating() === 0
+                        "
+                        (click)="saveEditedReview(review)"
+                      >
+                        {{
+                          updatingReviewId() === review.id
+                            ? 'Saving...'
+                            : 'Save'
+                        }}
+                      </button>
+
+                      <button
+                        type="button"
+                        class="product-details__review-action cancel"
+                        [disabled]="updatingReviewId() === review.id"
+                        (click)="cancelEdit()"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  } @else {
+                    <div class="product-details__review-actions">
+                      <button
+                        type="button"
+                        class="product-details__review-action edit"
+                        [disabled]="
+                          deletingReviewId() === review.id ||
+                          confirmingDeleteId() === review.id
+                        "
+                        (click)="startEdit(review)"
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        type="button"
+                        class="product-details__review-action delete"
+                        [disabled]="
+                          updatingReviewId() === review.id ||
+                          deletingReviewId() === review.id
+                        "
+                        (click)="requestDelete(review.id)"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  }
+
+                  <!-- Inline Delete Confirmation -->
+                  @if (confirmingDeleteId() === review.id) {
+                    <div class="product-details__delete-confirm">
+                      <p>Are you sure you want to delete this rating?</p>
+
+                      <div>
+                        <button
+                          type="button"
+                          class="product-details__review-action delete"
+                          [disabled]="deletingReviewId() === review.id"
+                          (click)="confirmDelete(review)"
+                        >
+                          {{
+                            deletingReviewId() === review.id
+                              ? 'Deleting...'
+                              : 'Yes, delete'
+                          }}
+                        </button>
+
+                        <button
+                          type="button"
+                          class="product-details__review-action cancel"
+                          [disabled]="deletingReviewId() === review.id"
+                          (click)="cancelDelete()"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  }
+                }
+              </div>
+            </article>
+          }
         </div>
 
-      </article>
+        @if (reviewsError() && reviews().length > 0) {
+          <p class="product-details__reviews-error">
+            Couldn't load more reviews. Please try again.
+          </p>
+        }
+
+        @if (hasMoreReviews()) {
+          <div class="product-details__reviews-footer">
+            <button
+              type="button"
+              class="product-details__load-more"
+              [disabled]="reviewsLoading()"
+              (click)="loadMoreReviews()"
+            >
+              {{ reviewsLoading() ? 'Loading...' : 'Load More Reviews' }}
+            </button>
+          </div>
+        }
       }
-    </div>
-
-    @if (reviewsError() && reviews().length > 0) {
-    <p class="product-details__reviews-error">
-      Couldn't load more reviews. Please try again.
-    </p>
-    }
-
-    @if (hasMoreReviews()) {
-    <div class="product-details__reviews-footer">
-      <button type="button" class="product-details__load-more" [disabled]="reviewsLoading()"
-        (click)="loadMoreReviews()">
-        {{ reviewsLoading() ? 'Loading...' : 'Load More Reviews' }}
-      </button>
-    </div>
-    }
-    }
-  </section>
-
-</main>
+    </section>
+  </main>
 }

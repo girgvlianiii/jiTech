@@ -42,10 +42,11 @@ export class ReviewsService {
   }
 
   editReview(reviewId: number, rate: number): Observable<PostReviewResponse> {
-    return this.http.put<PostReviewResponse>(`${this.baseUrl}/reviews`,
+    return this.http.put<PostReviewResponse>(
+      `${this.baseUrl}/reviews`,
       {
         reviewId,
-        rate
+        rate,
       },
       {
         headers: {
@@ -54,19 +55,18 @@ export class ReviewsService {
           Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
           'Content-Type': 'application/json',
         },
-      }
-    )
+      },
+    );
   }
 
-  deleteReview(productId: number): Observable<PostReviewResponse> {
-    return this.http.delete<PostReviewResponse>(`${this.baseUrl}/reviews/${productId}`,
-      {
-        headers: {
-          accept: '*/*',
-          'X-STEP-KEY': this.stepKey,
-          Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
-        }
-      }
-    )
+  deleteReview(reviewId: number): Observable<string> {
+    return this.http.delete(`${this.baseUrl}/reviews/${reviewId}`, {
+      headers: {
+        accept: '*/*',
+        'X-STEP-KEY': this.stepKey,
+        Authorization: `Bearer ${this.tokenService.getAccessToken()}`,
+      },
+      responseType: 'text',
+    });
   }
 }
