@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ProductResponse, ProductDetailsResponse } from '../models/product-model';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -39,6 +39,17 @@ export class ProductService {
     }
 
     return this.http.get<ProductResponse>(`${this.baseUrl}/products/filter`, {
+      params,
+      headers: {
+        accept: 'text/plain',
+        'X-STEP-KEY': this.stepKey,
+      },
+    });
+  }
+  searchProducts(query: string, page: number): Observable<ProductResponse> {
+    const params = new HttpParams().set('query', query).set('take', 12).set('page', page);
+
+    return this.http.get<ProductResponse>(`${this.baseUrl}/products/search`, {
       params,
       headers: {
         accept: 'text/plain',

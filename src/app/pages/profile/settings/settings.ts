@@ -42,7 +42,7 @@ export class Settings {
     this.userService.deleteProfile().subscribe({
       next: () => {
         this.tokenService.clearTokens();
-        this.router.navigate(['/login']);
+        this.router.navigate(['/auth/login']);
       },
       error: (error) => {
         console.error('Failed to delete account:', error);

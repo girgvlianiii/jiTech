@@ -6,4 +6,5 @@
 </section>
 
 <app-categories (categorySelected)="onCategorySelected($event)"></app-categories>
-<app-products [categoryId]="selectedCategoryId()"></app-products>
+
+<app-products [categoryId]="selectedCategoryId()" [searchTerm]="searchTerm()"></app-products>

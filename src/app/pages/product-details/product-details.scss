@@ -40,6 +40,20 @@
     }
   }
 
+  &__cart-message {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 500;
+
+    &.success {
+      color: var(--success-color, #16a34a);
+    }
+
+    &.error {
+      color: var(--danger-color, #dc2626);
+    }
+  }
+
   &__rating-star {
     padding: 0;
     border: none;

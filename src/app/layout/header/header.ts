@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TokenService } from '../../core/services/token-service';
 import { CartService } from '../../core/services/cart-service';
 
@@ -12,16 +12,22 @@ import { CartService } from '../../core/services/cart-service';
 export class Header implements OnInit {
   private tokenService = inject(TokenService);
   private cartService = inject(CartService);
+  private router = inject(Router);
 
   isAuthenticated = this.tokenService.isAuthenticated;
-
   cartCount = signal<number>(0);
+  isMenuOpen = false;
 
-  isMenuOpen: boolean = false;
+  onSearch(query: string): void {
+    const search = query.trim();
+
+    this.router.navigate(['/shop'], {
+      queryParams: search ? { search } : {},
+    });
+  }
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
-    console.log('Menu open:', this.isMenuOpen);
   }
 
   closeMenu(): void {

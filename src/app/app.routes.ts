@@ -69,10 +69,10 @@ export const routes: Routes = [
       },
       {
         path: 'settings',
-        loadComponent: () =>
-          import('./pages/profile/settings/settings').then((p) => p.Settings),
+        loadComponent: () => import('./pages/profile/settings/settings').then((p) => p.Settings),
       },
     ],
+    canActivate: [authGuard],
   },
 
   {

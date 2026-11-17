@@ -1,29 +1,18 @@
-
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import {
-  CurrencyPipe,
-  DatePipe,
-  DecimalPipe,
-  KeyValuePipe,
-} from '@angular/common';
+import { CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe } from '@angular/common';
 
 import { TokenService } from '../../core/services/token-service';
 import { ProductService } from '../../core/services/product-service';
 import { ReviewsService } from '../../core/services/reviews-service';
+import { CartService } from '../../core/services/cart-service';
 
 import { ProductDetailsModel } from '../../core/models/product-model';
 import { Review } from '../../core/models/review-models';
 
 @Component({
   selector: 'app-product-details',
-  imports: [
-    RouterLink,
-    CurrencyPipe,
-    DatePipe,
-    DecimalPipe,
-    KeyValuePipe,
-  ],
+  imports: [RouterLink, CurrencyPipe, DatePipe, DecimalPipe, KeyValuePipe],
   templateUrl: './product-details.html',
   styleUrl: './product-details.scss',
 })
@@ -31,6 +20,7 @@ export class ProductDetails implements OnInit {
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
   private reviewsService = inject(ReviewsService);
+  private cartService = inject(CartService);
 
   readonly tokenService = inject(TokenService);
 
@@ -71,6 +61,11 @@ export class ProductDetails implements OnInit {
 
   // Edit/Delete Feedback
   reviewManagementError = signal<string | null>(null);
+
+  // Add to cart
+  isAddingToCart = signal<boolean>(false);
+  cartMessage = signal<string | null>(null);
+  cartError = signal<string | null>(null);
 
   ngOnInit(): void {
     this.currentUserId.set(this.getCurrentUserId());
@@ -133,9 +128,7 @@ export class ProductDetails implements OnInit {
 
       if (!payload) return null;
 
-      const normalizedPayload = payload
-        .replace(/-/g, '+')
-        .replace(/_/g, '/');
+      const normalizedPayload = payload.replace(/-/g, '+').replace(/_/g, '/');
 
       const decodedPayload = atob(normalizedPayload);
       const claims = JSON.parse(decodedPayload);
@@ -146,15 +139,11 @@ export class ProductDetails implements OnInit {
         claims['userId'] ??
         claims['user_id'] ??
         claims['id'] ??
-        claims[
-          'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'
-        ];
+        claims['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
 
       const parsedId = Number(userId);
 
-      return Number.isInteger(parsedId) && parsedId > 0
-        ? parsedId
-        : null;
+      return Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null;
     } catch (error) {
       console.error('Could not read user ID from token:', error);
       return null;
@@ -182,9 +171,7 @@ export class ProductDetails implements OnInit {
 
     this.reviewsService.postReview(productId, rating).subscribe({
       next: () => {
-        this.reviewActionSuccess.set(
-          'Your rating was submitted successfully!',
-        );
+        this.reviewActionSuccess.set('Your rating was submitted successfully!');
 
         this.selectedRating.set(0);
         this.isSubmittingReview.set(false);
@@ -196,8 +183,7 @@ export class ProductDetails implements OnInit {
         console.error('Failed submitting review:', err);
 
         this.reviewActionError.set(
-          err.error?.message ||
-            'Could not submit your rating. Please try again.',
+          err.error?.message || 'Could not submit your rating. Please try again.',
         );
 
         this.isSubmittingReview.set(false);
@@ -218,9 +204,7 @@ export class ProductDetails implements OnInit {
       next: (res) => {
         const newReviews = res.data.items;
 
-        this.reviews.update((current) =>
-          loadMore ? [...current, ...newReviews] : newReviews,
-        );
+        this.reviews.update((current) => (loadMore ? [...current, ...newReviews] : newReviews));
 
         this.currentPage.set(res.data.currentPage);
         this.hasMoreReviews.set(res.data.hasMore);
@@ -273,11 +257,7 @@ export class ProductDetails implements OnInit {
     this.reviewsService.editReview(review.id, rating).subscribe({
       next: () => {
         this.reviews.update((current) =>
-          current.map((item) =>
-            item.id === review.id
-              ? { ...item, rating }
-              : item,
-          ),
+          current.map((item) => (item.id === review.id ? { ...item, rating } : item)),
         );
 
         this.editingReviewId.set(null);
@@ -288,8 +268,7 @@ export class ProductDetails implements OnInit {
         console.error('Failed editing review:', err);
 
         this.reviewManagementError.set(
-          err.error?.message ||
-            'Could not update your rating. Please try again.',
+          err.error?.message || 'Could not update your rating. Please try again.',
         );
 
         this.updatingReviewId.set(null);
@@ -320,9 +299,7 @@ export class ProductDetails implements OnInit {
     // API expects the review ID, despite Swagger naming it productId
     this.reviewsService.deleteReview(review.id).subscribe({
       next: () => {
-        this.reviews.update((current) =>
-          current.filter((item) => item.id !== review.id),
-        );
+        this.reviews.update((current) => current.filter((item) => item.id !== review.id));
 
         this.totalReviews.update((total) => Math.max(0, total - 1));
 
@@ -341,8 +318,7 @@ export class ProductDetails implements OnInit {
         console.error('Failed deleting review:', err);
 
         this.reviewManagementError.set(
-          err.error?.message ||
-            'Could not delete your rating. Please try again.',
+          err.error?.message || 'Could not delete your rating. Please try again.',
         );
 
         this.deletingReviewId.set(null);
@@ -363,5 +339,34 @@ export class ProductDetails implements OnInit {
     const last = review.user.lastName?.charAt(0) ?? '';
 
     return (first + last).toUpperCase() || 'A';
+  }
+
+  addToCart(): void {
+    const product = this.product();
+
+    if (!product || product.stock <= 0 || this.isAddingToCart()) return;
+
+    if (!this.tokenService.isAuthenticated()) {
+      this.cartError.set('Please sign in to add products to your cart.');
+      return;
+    }
+
+    this.isAddingToCart.set(true);
+    this.cartMessage.set(null);
+    this.cartError.set(null);
+
+    this.cartService.postProduct(product.id, 1).subscribe({
+      next: () => {
+        this.cartMessage.set('Added to cart successfully!');
+        this.isAddingToCart.set(false);
+      },
+      error: (err) => {
+        console.error('Failed adding product to cart:', err);
+
+        this.cartError.set(err.error?.message || 'Could not add this product. Please try again.');
+
+        this.isAddingToCart.set(false);
+      },
+    });
   }
 }

@@ -23,10 +23,7 @@
       <!-- Image Gallery -->
       <div class="product-details__gallery">
         <div class="product-details__main-image">
-          <img
-            [src]="selectedImage() || product.imageUrl"
-            [alt]="product.name"
-          />
+          <img [src]="selectedImage() || product.imageUrl" [alt]="product.name" />
         </div>
 
         <div class="product-details__thumbnails">
@@ -51,9 +48,7 @@
 
         <h1>{{ product.name }}</h1>
 
-        <p class="product-details__brand">
-          {{ product.brand }} · {{ product.model }}
-        </p>
+        <p class="product-details__brand">{{ product.brand }} · {{ product.model }}</p>
 
         <div class="product-details__rating">
           <span>★</span>
@@ -79,10 +74,23 @@
         <button
           class="product-details__add-to-cart"
           type="button"
-          [disabled]="product.stock <= 0"
+          [disabled]="product.stock <= 0 || isAddingToCart()"
+          (click)="addToCart()"
         >
-          Add to Cart
+          {{ isAddingToCart() ? 'Adding...' : 'Add to Cart' }}
         </button>
+
+        @if (cartMessage()) {
+          <p class="product-details__cart-message success">
+            {{ cartMessage() }}
+          </p>
+        }
+
+        @if (cartError()) {
+          <p class="product-details__cart-message error">
+            {{ cartError() }}
+          </p>
+        }
       </div>
     </section>
 
@@ -135,11 +143,7 @@
             }
 
             <span>
-              {{
-                selectedRating() > 0
-                  ? selectedRating() + ' / 5'
-                  : 'Select a rating'
-              }}
+              {{ selectedRating() > 0 ? selectedRating() + ' / 5' : 'Select a rating' }}
             </span>
           </div>
 
@@ -184,9 +188,7 @@
       } @else if (reviewsError() && reviews().length === 0) {
         <div class="product-details__reviews-state">
           <p>Couldn't load reviews. Please try again.</p>
-          <button type="button" (click)="loadReviews(product.id)">
-            Try again
-          </button>
+          <button type="button" (click)="loadReviews(product.id)">Try again</button>
         </div>
       } @else if (reviews().length === 0) {
         <div class="product-details__reviews-state">
@@ -199,10 +201,7 @@
             <article class="product-details__review">
               <div class="product-details__review-avatar">
                 @if (review.user.details.pictureUrl) {
-                  <img
-                    [src]="review.user.details.pictureUrl"
-                    [alt]="getReviewerName(review)"
-                  />
+                  <img [src]="review.user.details.pictureUrl" [alt]="getReviewerName(review)" />
                 } @else {
                   <span>{{ getReviewerInitials(review) }}</span>
                 }
@@ -250,17 +249,10 @@
                       <button
                         type="button"
                         class="product-details__review-action save"
-                        [disabled]="
-                          updatingReviewId() === review.id ||
-                          editingRating() === 0
-                        "
+                        [disabled]="updatingReviewId() === review.id || editingRating() === 0"
                         (click)="saveEditedReview(review)"
                       >
-                        {{
-                          updatingReviewId() === review.id
-                            ? 'Saving...'
-                            : 'Save'
-                        }}
+                        {{ updatingReviewId() === review.id ? 'Saving...' : 'Save' }}
                       </button>
 
                       <button
@@ -278,8 +270,7 @@
                         type="button"
                         class="product-details__review-action edit"
                         [disabled]="
-                          deletingReviewId() === review.id ||
-                          confirmingDeleteId() === review.id
+                          deletingReviewId() === review.id || confirmingDeleteId() === review.id
                         "
                         (click)="startEdit(review)"
                       >
@@ -290,8 +281,7 @@
                         type="button"
                         class="product-details__review-action delete"
                         [disabled]="
-                          updatingReviewId() === review.id ||
-                          deletingReviewId() === review.id
+                          updatingReviewId() === review.id || deletingReviewId() === review.id
                         "
                         (click)="requestDelete(review.id)"
                       >
@@ -312,11 +302,7 @@
                           [disabled]="deletingReviewId() === review.id"
                           (click)="confirmDelete(review)"
                         >
-                          {{
-                            deletingReviewId() === review.id
-                              ? 'Deleting...'
-                              : 'Yes, delete'
-                          }}
+                          {{ deletingReviewId() === review.id ? 'Deleting...' : 'Yes, delete' }}
                         </button>
 
                         <button

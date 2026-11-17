@@ -1,8 +1,9 @@
 import { Component, inject, input, signal, effect } from '@angular/core';
-import { ProductService } from '../../../core/services/product-service';
-import { ProductModel } from '../../../core/models/product-model';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
+
+import { ProductService } from '../../../core/services/product-service';
+import { ProductModel } from '../../../core/models/product-model';
 import { CartService } from '../../../core/services/cart-service';
 import { FavoriteService } from '../../../core/services/favorite-service';
 
@@ -19,6 +20,7 @@ export class Products {
   private favoriteService = inject(FavoriteService);
 
   categoryId = input<number | null>(null);
+  searchTerm = input<string>('');
 
   products = signal<ProductModel[]>([]);
   isLoading = signal<boolean>(true);
@@ -42,6 +44,8 @@ export class Products {
   constructor() {
     effect(() => {
       this.categoryId();
+      this.searchTerm();
+
       this.currentPage.set(1);
       this.loadProducts(1);
     });
@@ -51,10 +55,12 @@ export class Products {
     this.isLoading.set(true);
     this.hasError.set(false);
 
+    const search = this.searchTerm().trim();
     const categoryId = this.categoryId();
 
-    const request =
-      categoryId === null
+    const request = search
+      ? this.productService.searchProducts(search, page)
+      : categoryId === null
         ? this.productService.getEveryProduct(page)
         : this.productService.filterProducts(categoryId, page);
 
@@ -67,7 +73,7 @@ export class Products {
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.log('Products render failed :( ' + err.message);
+        console.error('Products render failed:', err);
         this.isLoading.set(false);
         this.hasError.set(true);
       },

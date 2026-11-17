@@ -11,8 +11,13 @@
     }
   </div>
   <div class="products-header">
-    <h2>Our Products</h2>
-    <p>Explore our latest tech products.</p>
+    <h2>{{ searchTerm() ? 'Search Results' : 'Our Products' }}</h2>
+
+    <p>
+      {{
+        searchTerm() ? 'Results for "' + searchTerm() + '"' : 'Explore our latest tech products.'
+      }}
+    </p>
   </div>
 
   @if (isLoading()) {
@@ -37,7 +42,11 @@
   } @else if (products().length === 0) {
     <div class="products-message empty">
       <h3>No products found</h3>
-      <p>There are currently no products available.</p>
+      <p>
+        {{
+          searchTerm() ? 'Try another search term.' : 'There are currently no products available.'
+        }}
+      </p>
     </div>
   } @else {
     <div class="products-grid">

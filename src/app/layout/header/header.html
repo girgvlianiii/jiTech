@@ -18,7 +18,11 @@
     </nav>
 
     <!-- Search -->
-    <form class="search" role="search" (submit)="$event.preventDefault()">
+    <form
+      class="search"
+      role="search"
+      (submit)="$event.preventDefault(); onSearch(searchInput.value)"
+    >
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -30,7 +34,12 @@
         <path d="m16 16 4.5 4.5"></path>
       </svg>
 
-      <input type="search" placeholder="Search products..." aria-label="Search products" />
+      <input
+        type="search"
+        placeholder="Search products..."
+        aria-label="Search products"
+        #searchInput
+      />
     </form>
 
     <!-- Actions -->
@@ -68,7 +77,7 @@
       @if (isAuthenticated()) {
         <a routerLink="/profile" class="auth-link">Profile</a>
       } @else {
-        <a routerLink="/auth/register" class="auth-link">Sign in</a>
+        <a routerLink="/auth/login" class="auth-link">Sign in</a>
       }
 
       <!-- Mobile burger -->
