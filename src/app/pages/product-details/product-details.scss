@@ -801,3 +801,96 @@
     }
   }
 }
+
+/* Product details entrance animations */
+.product-details__breadcrumb,
+.product-details__gallery,
+.product-details__info,
+.product-details__specifications,
+.product-details__reviews {
+  animation: detailsReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.product-details__breadcrumb {
+  animation-delay: 0.05s;
+}
+
+.product-details__gallery {
+  animation-delay: 0.1s;
+}
+
+.product-details__info {
+  animation-delay: 0.18s;
+}
+
+.product-details__specifications {
+  animation-delay: 0.25s;
+}
+
+.product-details__reviews {
+  animation-delay: 0.32s;
+}
+
+/* Rating form entrance */
+.product-details__rating-form {
+  animation: detailsReveal 0.5s ease both;
+  animation-delay: 0.4s;
+}
+
+/* Staggered review cards */
+.product-details__review {
+  animation: detailsReveal 0.5s ease both;
+
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.07}s;
+    }
+  }
+}
+
+/* Success and error messages */
+.product-details__cart-message,
+.product-details__review-message {
+  animation: messageReveal 0.3s ease both;
+}
+
+/* Keyframes */
+@keyframes detailsReveal {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes messageReveal {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .product-details__breadcrumb,
+  .product-details__gallery,
+  .product-details__info,
+  .product-details__specifications,
+  .product-details__reviews,
+  .product-details__rating-form,
+  .product-details__review,
+  .product-details__cart-message,
+  .product-details__review-message {
+    animation: none;
+    translate: none;
+  }
+}

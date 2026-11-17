@@ -113,7 +113,10 @@
     <a routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()"> Favorites </a>
 
     <a routerLink="/cart" routerLinkActive="active" (click)="closeMenu()"> Cart </a>
-
-    <a routerLink="/auth" class="mobile-menu__login" (click)="closeMenu()"> Sign in </a>
+    @if (isAuthenticated()) {
+      <a routerLink="/profile" class="mobile-menu__login" (click)="closeMenu()"> Profile </a>
+    } @else {
+      <a routerLink="/auth/login" class="mobile-menu__login" (click)="closeMenu()"> Sign in </a>
+    }
   </nav>
 </header>

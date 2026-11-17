@@ -1,36 +1,42 @@
 
 <section class="categories">
   @if (isLoading()) {
-    <div class="categories__grid">
-      @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
-        <div class="category-card category-card--skeleton">
-          <div class="skeleton skeleton__image"></div>
-          <div class="skeleton skeleton__title"></div>
-          <div class="skeleton skeleton__description"></div>
-          <div class="skeleton skeleton__count"></div>
-        </div>
-      }
+    <div class="categories__loading">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
     </div>
   } @else {
-    <div class="categories__grid">
-      @for (category of categories(); track category.id) {
-        <article
-          class="category-card"
-          (click)="selectCategory(category.id)"
-          [class.category-card--selected]="selectedCategoryId() === category.id"
-        >
-          <div class="category-card__image">
-            <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" />
-          </div>
+    <div class="categories__header">
+      <div>
+        <h2>Browse categories</h2>
+        <p>Find exactly what you're looking for.</p>
+      </div>
+    </div>
 
-          <div class="category-card__content">
-            <h3>{{ category.name }}</h3>
-            <p>{{ category.description }}</p>
-            <span class="category-card__count">
-              {{ category.productCount }} products
-            </span>
-          </div>
-        </article>
+    <div class="categories__list" aria-label="Product categories">
+      <button
+        type="button"
+        class="category-chip"
+        [class.category-chip--selected]="selectedCategoryId() === null"
+        [attr.aria-pressed]="selectedCategoryId() === null"
+        (click)="selectCategory(null)"
+      >
+        All products
+      </button>
+
+      @for (category of categories(); track category.id) {
+        <button
+          type="button"
+          class="category-chip"
+          [class.category-chip--selected]="selectedCategoryId() === category.id"
+          [attr.aria-pressed]="selectedCategoryId() === category.id"
+          (click)="selectCategory(category.id)"
+        >
+          {{ category.name }}
+          <span>{{ category.productCount }}</span>
+        </button>
       }
     </div>
   }

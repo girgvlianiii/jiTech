@@ -17,7 +17,7 @@ export class Categories implements OnInit {
 
   categorySelected = output<number | null>();
 
-  selectCategory(id: number) {
+  selectCategory(id: number | null) {
     if (this.selectedCategoryId() === id) {
       this.selectedCategoryId.set(null);
     } else {

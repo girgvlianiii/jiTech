@@ -1,10 +1,25 @@
+
 <section class="shop">
-  <div class="shop__heading">
-    <h1>Our Shop</h1>
-    <p>Explore our collection of products and find what you need.</p>
+  <div class="shop__hero">
+    <div class="shop__hero-content">
+      <span class="shop__eyebrow">WELCOME TO JITECH</span>
+      <h1>Technology, made for you.</h1>
+      <p>
+        Discover the latest tech and find your next favorite.
+      </p>
+    </div>
+
+    <div class="shop__hero-decoration" aria-hidden="true">
+      <span>ji</span>
+    </div>
   </div>
 </section>
 
-<app-categories (categorySelected)="onCategorySelected($event)"></app-categories>
+<app-categories
+  (categorySelected)="onCategorySelected($event)"
+></app-categories>
 
-<app-products [categoryId]="selectedCategoryId()" [searchTerm]="searchTerm()"></app-products>
+<app-products
+  [categoryId]="selectedCategoryId()"
+  [searchTerm]="searchTerm()"
+></app-products>
