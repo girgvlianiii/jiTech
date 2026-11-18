@@ -2,40 +2,70 @@
 <section class="categories">
   @if (isLoading()) {
     <div class="categories__loading">
-      <div class="skeleton"></div>
-      <div class="skeleton"></div>
-      <div class="skeleton"></div>
-      <div class="skeleton"></div>
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div class="categories__skeleton"></div>
+      }
     </div>
   } @else {
     <div class="categories__header">
       <div>
+        <span class="categories__eyebrow">EXPLORE</span>
         <h2>Browse categories</h2>
         <p>Find exactly what you're looking for.</p>
       </div>
     </div>
 
     <div class="categories__list" aria-label="Product categories">
+
+      <!-- All Products -->
       <button
         type="button"
-        class="category-chip"
-        [class.category-chip--selected]="selectedCategoryId() === null"
+        class="category-card category-card--all"
+        [class.category-card--selected]="selectedCategoryId() === null"
         [attr.aria-pressed]="selectedCategoryId() === null"
         (click)="selectCategory(null)"
       >
-        All products
+        <div class="category-card__image">
+          <div class="category-card__all-icon">
+            <span>ji</span>
+          </div>
+        </div>
+
+        <div class="category-card__overlay"></div>
+
+        <div class="category-card__content">
+          <h3>All products</h3>
+          <span>Explore everything</span>
+        </div>
       </button>
 
-      @for (category of categories(); track category.id) {
+      <!-- Dynamic Categories -->
+      @for (category of categories(); track category.id; let i = $index) {
         <button
           type="button"
-          class="category-chip"
-          [class.category-chip--selected]="selectedCategoryId() === category.id"
+          class="category-card"
+          [class.category-card--selected]="selectedCategoryId() === category.id"
           [attr.aria-pressed]="selectedCategoryId() === category.id"
+          [style.--card-index]="i + 1"
           (click)="selectCategory(category.id)"
         >
-          {{ category.name }}
-          <span>{{ category.productCount }}</span>
+          <div class="category-card__image">
+            <img
+              [src]="category.imageUrl"
+              [alt]="category.name"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="category-card__overlay"></div>
+
+          <div class="category-card__content">
+            <h3>{{ category.name }}</h3>
+            <span>
+              {{ category.productCount }}
+              {{ category.productCount === 1 ? 'product' : 'products' }}
+            </span>
+          </div>
         </button>
       }
     </div>
