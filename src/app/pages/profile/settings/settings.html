@@ -5,6 +5,47 @@
     <p>Manage your account and its security.</p>
   </header>
 
+  <div class="account-settings__appearance">
+    <div class="account-settings__appearance-icon">
+      <i class="fa-solid fa-palette"></i>
+    </div>
+
+    <div class="account-settings__appearance-content">
+      <h3>Appearance</h3>
+      <p>Choose how jiTech looks on your device.</p>
+
+      <div class="account-settings__theme-options">
+        <button
+          type="button"
+          class="account-settings__theme-option"
+          [class.active]="themeService.theme() === 'light'"
+          [attr.aria-pressed]="themeService.theme() === 'light'"
+          (click)="themeService.setTheme('light')"
+        >
+          <i class="fa-solid fa-sun"></i>
+          <span>Light</span>
+          @if (themeService.theme() === 'light') {
+            <i class="fa-solid fa-check"></i>
+          }
+        </button>
+
+        <button
+          type="button"
+          class="account-settings__theme-option"
+          [class.active]="themeService.theme() === 'dark'"
+          [attr.aria-pressed]="themeService.theme() === 'dark'"
+          (click)="themeService.setTheme('dark')"
+        >
+          <i class="fa-solid fa-moon"></i>
+          <span>Dark</span>
+          @if (themeService.theme() === 'dark') {
+            <i class="fa-solid fa-check"></i>
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="account-settings__logout">
     <div class="account-settings__logout-icon">
       <i class="fa-solid fa-arrow-right-from-bracket"></i>

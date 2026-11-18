@@ -1,12 +1,10 @@
 @font-face {
-    font-family: "Inter";
-    src: url("/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
-    font-weight: 400 900;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
 }
-
-
 
 :root {
   // Brand colors
@@ -84,4 +82,52 @@ img {
 ::selection {
   color: #ffffff;
   background: var(--primary);
+}
+
+:root {
+  color-scheme: light;
+
+  // Brand colors
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+
+  // Text
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  // Backgrounds
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+
+  // Borders and effects
+  --border: #dce3ed;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  // Layout
+  --container-width: 1200px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --primary-light: #1e3a5f;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a0aec0;
+
+  --background: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #334155;
+
+  --border: #334155;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
 }

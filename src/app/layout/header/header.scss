@@ -1,9 +1,11 @@
+
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #ffffff;
+  background: var(--background);
   border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .header__inner {
@@ -108,7 +110,8 @@
     font-size: 13px;
 
     &::placeholder {
-      color: #94a3b8;
+      color: var(--text-secondary);
+      opacity: 0.8;
     }
   }
 }
@@ -161,7 +164,7 @@
   height: 42px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text-primary);
   transition: all 0.2s ease;
 
@@ -186,7 +189,7 @@
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--background);
   border-radius: 20px;
   background: var(--primary);
   color: #ffffff;
@@ -225,8 +228,9 @@
   gap: 5px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--surface);
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
 
   span {
     display: block;
@@ -303,7 +307,8 @@
     transition:
       max-height 0.3s ease,
       padding 0.3s ease,
-      border-width 0.3s ease;
+      border-width 0.3s ease,
+      background 0.25s ease;
 
     &.mobile-menu--open {
       max-height: 400px;

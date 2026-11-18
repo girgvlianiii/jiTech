@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../../../core/services/user-service';
 import { TokenService } from '../../../core/services/token-service';
+import { ThemeService } from '../../../core/services/theme-service';
 
 @Component({
   selector: 'app--settings',
@@ -13,6 +14,7 @@ export class Settings {
   private userService = inject(UserService);
   private tokenService = inject(TokenService);
   private router = inject(Router);
+  themeService = inject(ThemeService);
 
   showConfirmation = signal(false);
   isDeleting = signal(false);
