@@ -7,7 +7,17 @@
 
         <div>
           <h1>My Favorites</h1>
-          <p>{{ favorites()?.data?.totalCount ?? 0 }} products saved</p>
+          <p>
+            {{
+              favorites()?.data?.totalCount ?? 0
+                | i18nPlural
+                  : {
+                      '=0': 'No products saved',
+                      '=1': '1 product saved',
+                      other: '# products saved',
+                    }
+            }}
+          </p>
         </div>
       </div>
     </div>

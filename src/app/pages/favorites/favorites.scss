@@ -1,43 +1,7 @@
+
 .favorites {
   min-height: 80vh;
   padding: 48px 0 80px;
-
-  .favorite-card__image {
-    position: relative;
-  }
-
-  .favorite-card__remove {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border: 1px solid #e5e7eb;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--primary);
-    font-size: 17px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover:not(:disabled) {
-      background: var(--primary);
-      color: #fff;
-      transform: scale(1.08);
-    }
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  }
-
-  .favorites__delete-error {
-    color: #dc2626;
-    margin-top: 16px;
-  }
 
   &__container {
     display: flex;
@@ -66,6 +30,7 @@
       font-size: 32px;
       font-weight: 750;
       letter-spacing: -1px;
+      color: var(--text-primary);
     }
 
     p {
@@ -97,7 +62,7 @@
     &--error {
       > i {
         font-size: 32px;
-        color: #dc2626;
+        color: #ef4444;
       }
 
       h2 {
@@ -113,6 +78,7 @@
         background: var(--primary);
         color: white;
         font-weight: 600;
+        transition: background 0.2s ease;
 
         &:hover {
           background: var(--primary-hover);
@@ -146,6 +112,7 @@
 
     h2 {
       margin: 0 0 8px;
+      color: var(--text-primary);
       font-size: 25px;
     }
 
@@ -163,12 +130,20 @@
       background: var(--primary);
       color: white;
       font-weight: 600;
-      transition: background 0.2s ease;
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
 
       &:hover {
         background: var(--primary-hover);
+        transform: translateY(-2px);
       }
     }
+  }
+
+  &__delete-error {
+    color: #ef4444;
+    margin-top: 16px;
   }
 
   &__pagination {
@@ -178,6 +153,7 @@
     gap: 18px;
 
     span {
+      color: var(--text-primary);
       font-size: 14px;
       font-weight: 600;
     }
@@ -189,7 +165,7 @@
       place-items: center;
       border: 1px solid var(--border);
       border-radius: 50%;
-      background: white;
+      background: var(--surface);
       color: var(--text-primary);
       transition: 0.2s ease;
 
@@ -214,24 +190,28 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: white;
+  background: var(--surface);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
 
   &:hover {
     transform: translateY(-3px);
+    border-color: var(--primary);
     box-shadow: var(--shadow-md);
   }
 
   &__image {
+    position: relative;
     flex: 0 0 42%;
     min-width: 0;
     min-height: 170px;
     display: grid;
     place-items: center;
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--background);
     overflow: hidden;
 
     img {
@@ -239,7 +219,40 @@
       height: 100%;
       max-height: 190px;
       object-fit: contain;
-      mix-blend-mode: multiply;
+      mix-blend-mode: normal;
+    }
+  }
+
+  &__remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 17px;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.08);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 
@@ -254,6 +267,7 @@
 
     h2 {
       margin: 0;
+      color: var(--text-primary);
       font-size: 16px;
       line-height: 1.4;
       font-weight: 700;
@@ -269,6 +283,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    color: var(--text-primary);
     font-size: 13px;
 
     i {
@@ -342,5 +357,23 @@
     &__image {
       flex-basis: 38%;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-card,
+  .favorite-card__remove,
+  .favorites__empty a,
+  .favorites__pagination button {
+    transition: none;
+  }
+
+  .favorite-card:hover,
+  .favorites__empty a:hover {
+    transform: none;
+  }
+
+  .loader {
+    animation-duration: 1.5s;
   }
 }

@@ -1,13 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FavoriteService } from '../../core/services/favorite-service';
 import { FavoriteResponse } from '../../core/models/favorite-models';
-import { ProductModel } from '../../core/models/product-model';
-import { DecimalPipe } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-favorites',
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink, CommonModule],
   templateUrl: './favorites.html',
   styleUrl: './favorites.scss',
 })

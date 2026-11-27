@@ -1,5 +1,4 @@
 <section class="auth">
-  <!-- Left: Registration form -->
   <div class="auth__form-side">
     <div class="auth__form-container">
       <a routerLink="/" class="logo" aria-label="jiTech home">
@@ -13,9 +12,9 @@
         <p>Join jiTech and discover technology made for everyday life.</p>
       </div>
 
-      <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
         <div class="auth__name-fields">
-          <div class="form-group">
+          <div class="form-group" [class.form-group--invalid]="firstNameError">
             <label for="firstName">First name</label>
             <input
               id="firstName"
@@ -23,10 +22,18 @@
               formControlName="firstName"
               placeholder="Waltuh"
               autocomplete="given-name"
+              [attr.aria-invalid]="!!firstNameError"
+              aria-describedby="firstName-error"
             />
+
+            @if (firstNameError) {
+              <span class="form-group__error" id="firstName-error">
+                {{ firstNameError }}
+              </span>
+            }
           </div>
 
-          <div class="form-group">
+          <div class="form-group" [class.form-group--invalid]="lastNameError">
             <label for="lastName">Last name</label>
             <input
               id="lastName"
@@ -34,11 +41,19 @@
               formControlName="lastName"
               placeholder="White"
               autocomplete="family-name"
+              [attr.aria-invalid]="!!lastNameError"
+              aria-describedby="lastName-error"
             />
+
+            @if (lastNameError) {
+              <span class="form-group__error" id="lastName-error">
+                {{ lastNameError }}
+              </span>
+            }
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" [class.form-group--invalid]="emailError">
           <label for="email">Email address</label>
           <input
             id="email"
@@ -46,10 +61,18 @@
             formControlName="email"
             placeholder="pinkman@gmail.com"
             autocomplete="email"
+            [attr.aria-invalid]="!!emailError"
+            aria-describedby="email-error"
           />
+
+          @if (emailError) {
+            <span class="form-group__error" id="email-error">
+              {{ emailError }}
+            </span>
+          }
         </div>
 
-        <div class="form-group">
+        <div class="form-group" [class.form-group--invalid]="passwordError">
           <label for="password">Password</label>
           <input
             id="password"
@@ -57,10 +80,79 @@
             formControlName="password"
             placeholder="Create a password"
             autocomplete="new-password"
+            [attr.aria-invalid]="!!passwordError"
+            aria-describedby="password-requirements password-error"
           />
+
+          <div class="password-requirements" id="password-requirements">
+            <span class="password-requirements__title"> Your password must contain: </span>
+
+            <div
+              class="password-requirements__item"
+              [class.password-requirements__item--valid]="isPasswordRequirementMet('length')"
+            >
+              <span class="password-requirements__icon">
+                @if (isPasswordRequirementMet('length')) {
+                  <i class="fa-solid fa-check"></i>
+                } @else {
+                  <i class="fa-solid fa-circle"></i>
+                }
+              </span>
+              At least 8 characters
+            </div>
+
+            <div
+              class="password-requirements__item"
+              [class.password-requirements__item--valid]="isPasswordRequirementMet('uppercase')"
+            >
+              <span class="password-requirements__icon">
+                @if (isPasswordRequirementMet('uppercase')) {
+                  <i class="fa-solid fa-check"></i>
+                } @else {
+                  <i class="fa-solid fa-circle"></i>
+                }
+              </span>
+              One uppercase letter
+            </div>
+
+            <div
+              class="password-requirements__item"
+              [class.password-requirements__item--valid]="isPasswordRequirementMet('special')"
+            >
+              <span class="password-requirements__icon">
+                @if (isPasswordRequirementMet('special')) {
+                  <i class="fa-solid fa-check"></i>
+                } @else {
+                  <i class="fa-solid fa-circle"></i>
+                }
+              </span>
+              One special character
+            </div>
+          </div>
+
+          @if (passwordError) {
+            <span class="form-group__error" id="password-error">
+              {{ passwordError }}
+            </span>
+          }
         </div>
 
-        <button type="submit" class="auth__submit">Create account</button>
+        @if (hasError() && errorMessage()) {
+          <div class="auth__error" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button type="submit" class="auth__submit" [disabled]="registerForm.invalid || isLoading()">
+          @if (isLoading()) {
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Creating account...
+          } @else {
+            Create account
+          }
+        </button>
       </form>
 
       <p class="auth__switch">
@@ -70,7 +162,6 @@
     </div>
   </div>
 
-  <!-- Right: Brand showcase -->
   <div class="auth__showcase">
     <div class="auth__showcase-content">
       <span class="auth__showcase-label">WELCOME TO JITECH</span>

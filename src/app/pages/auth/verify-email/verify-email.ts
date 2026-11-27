@@ -18,10 +18,16 @@ export class VerifyEmail {
 
   email = signal<string | null>(null);
   code = signal<string>('');
+
   isLoading = signal<boolean>(false);
+  isResending = signal<boolean>(false);
+
   hasError = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
-  isResending = signal<boolean>(false);
+  successMessage = signal<string | null>(null);
+
+  emailTouched = signal<boolean>(false);
+  codeTouched = signal<boolean>(false);
 
   constructor() {
     this.route.queryParams.subscribe((params) => {
@@ -29,22 +35,62 @@ export class VerifyEmail {
     });
   }
 
-  verifyEmail(): void {
-    const email = this.email()?.trim();
+  get emailError(): string | null {
+    const email = this.email()?.trim() ?? '';
+
+    if (!this.emailTouched() || !email) {
+      return null;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return 'Please enter a valid email address.';
+    }
+
+    return null;
+  }
+
+  get codeError(): string | null {
     const code = this.code().trim();
 
-    if (!email || !code || this.isLoading()) {
+    if (!this.codeTouched() || !code) {
+      return null;
+    }
+
+    if (!/^\d{6}$/.test(code)) {
+      return 'Verification code must contain exactly 6 digits.';
+    }
+
+    return null;
+  }
+
+  clearMessages(): void {
+    this.hasError.set(false);
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
+  }
+
+  verifyEmail(): void {
+    this.emailTouched.set(true);
+    this.codeTouched.set(true);
+
+    const email = this.email()?.trim() ?? '';
+    const code = this.code().trim();
+
+    if (
+      !email ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !/^\d{6}$/.test(code) ||
+      this.isLoading()
+    ) {
       return;
     }
 
     this.isLoading.set(true);
-    this.hasError.set(false);
-    this.errorMessage.set(null);
+    this.clearMessages();
 
     this.authService.verifyEmail({ email, code }).subscribe({
       next: (res) => {
         this.tokenService.saveTokens(res.data.accessToken, res.data.refreshToken);
-
         this.isLoading.set(false);
         this.router.navigate(['/']);
       },
@@ -61,20 +107,27 @@ export class VerifyEmail {
   }
 
   resendCode(): void {
-    const email = this.email()?.trim();
+    const email = this.email()?.trim() ?? '';
 
-    if (!email || this.isResending() || this.isLoading()) {
+    if (
+      !email ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      this.isResending() ||
+      this.isLoading()
+    ) {
+      this.emailTouched.set(true);
       return;
     }
 
     this.isResending.set(true);
-    this.hasError.set(false);
-    this.errorMessage.set(null);
+    this.clearMessages();
 
     this.authService.resendCode(email).subscribe({
       next: () => {
         this.isResending.set(false);
-        console.log('Verification code resent successfully');
+        this.successMessage.set('A new verification code has been sent to your email.');
+        this.code.set('');
+        this.codeTouched.set(false);
       },
       error: (err) => {
         this.isResending.set(false);

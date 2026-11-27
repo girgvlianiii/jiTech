@@ -25,11 +25,33 @@ export class Login {
   hasError = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
 
+  get emailError(): string | null {
+    const control = this.formGroup.controls.email;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'Email address is required.';
+    if (control.hasError('email')) return 'Please enter a valid email address.';
+
+    return null;
+  }
+
+  get passwordError(): string | null {
+    const control = this.formGroup.controls.password;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'Password is required.';
+
+    return null;
+  }
+
   login(): void {
     if (this.formGroup.invalid) {
       this.formGroup.markAllAsTouched();
       return;
     }
+
     this.isLoading.set(true);
     this.hasError.set(false);
     this.errorMessage.set(null);
@@ -40,7 +62,6 @@ export class Login {
       next: (res) => {
         this.tokenService.saveTokens(res.data.accessToken, res.data.refreshToken);
         this.isLoading.set(false);
-        this.hasError.set(false);
         this.router.navigate(['/']);
       },
       error: (err) => {
@@ -49,7 +70,7 @@ export class Login {
         this.errorMessage.set(
           'We couldn’t sign you in. Please check your email and password and try again.',
         );
-        console.error('Login failed :(' + err.message);
+        console.error('Login failed:', err);
       },
     });
   }

@@ -22,6 +22,17 @@ export class ForgotPassword {
     email: ['', [Validators.required, Validators.email]],
   });
 
+  get emailError(): string | null {
+    const control = this.forgotPasswordForm.controls.email;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'Email address is required.';
+    if (control.hasError('email')) return 'Please enter a valid email address.';
+
+    return null;
+  }
+
   forgetPassword(): void {
     if (this.forgotPasswordForm.invalid) {
       this.forgotPasswordForm.markAllAsTouched();

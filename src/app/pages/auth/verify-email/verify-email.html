@@ -1,13 +1,10 @@
-
 <section class="verify">
   <div class="verify__card">
-    <!-- Logo -->
     <a routerLink="/" class="logo" aria-label="jiTech home">
       <span class="logo__icon">j</span>
       <span class="logo__text">ji<span>Tech</span></span>
     </a>
 
-    <!-- Heading -->
     <div class="verify__heading">
       <span class="verify__eyebrow">EMAIL VERIFICATION</span>
       <h1>Verify your email</h1>
@@ -17,7 +14,6 @@
       </p>
     </div>
 
-    <!-- Error -->
     @if (hasError() && errorMessage()) {
       <div class="verify__error" role="alert">
         <i class="fa-solid fa-circle-exclamation"></i>
@@ -25,43 +21,69 @@
       </div>
     }
 
-    <!-- Form -->
-    <form (ngSubmit)="verifyEmail()">
-      <div class="form-group">
+    @if (successMessage()) {
+      <div class="verify__success" role="status">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>{{ successMessage() }}</span>
+      </div>
+    }
+
+    <form (ngSubmit)="verifyEmail()" novalidate>
+      <div class="form-group" [class.form-group--invalid]="emailError">
         <label for="email">Email address</label>
+
         <input
           id="email"
           type="email"
           [value]="email() ?? ''"
-          (input)="email.set($any($event.target).value)"
+          (input)="email.set($any($event.target).value); emailTouched.set(true); clearMessages()"
+          (blur)="emailTouched.set(true)"
           placeholder="you@example.com"
           autocomplete="email"
+          [attr.aria-invalid]="!!emailError"
+          [attr.aria-describedby]="emailError ? 'email-error' : null"
+          [disabled]="isLoading() || isResending()"
           required
-          [disabled]="isLoading()"
         />
+
+        @if (emailError) {
+          <span class="form-group__error" id="email-error">
+            {{ emailError }}
+          </span>
+        }
       </div>
 
-      <div class="form-group">
+      <div class="form-group" [class.form-group--invalid]="codeError">
         <label for="code">Verification code</label>
+
         <input
           id="code"
           type="text"
           [value]="code()"
-          (input)="code.set($any($event.target).value)"
+          (input)="code.set($any($event.target).value.replace(/[^0-9]/g, '').slice(0, 6)); codeTouched.set(true); clearMessages()"
+          (blur)="codeTouched.set(true)"
           placeholder="Enter 6-digit code"
           inputmode="numeric"
           maxlength="6"
           pattern="[0-9]{6}"
           autocomplete="one-time-code"
-          required
+          [attr.aria-invalid]="!!codeError"
+          [attr.aria-describedby]="codeError ? 'code-error' : null"
           [disabled]="isLoading()"
+          required
         />
+
+        @if (codeError) {
+          <span class="form-group__error" id="code-error">
+            {{ codeError }}
+          </span>
+        }
       </div>
 
       <button
         type="submit"
         class="verify__submit"
-        [disabled]="isLoading() || !email() || !code()"
+        [disabled]="isLoading() || isResending()"
       >
         @if (isLoading()) {
           <span class="spinner"></span>
@@ -73,7 +95,6 @@
       </button>
     </form>
 
-    <!-- Resend -->
     <div class="verify__resend">
       <span>Didn't receive the code?</span>
 
@@ -91,11 +112,9 @@
       </button>
     </div>
 
-    <!-- Back -->
     <a routerLink="/auth/login" class="verify__back">
       <i class="fa-solid fa-arrow-left"></i>
       Back to sign in
     </a>
   </div>
 </section>
-

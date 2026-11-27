@@ -64,4 +64,65 @@ export class Register {
       },
     });
   }
+
+  get firstNameError(): string | null {
+    const control = this.registerForm.controls.firstName;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'First name is required.';
+    if (control.hasError('minlength')) return 'First name must be at least 2 characters.';
+
+    return null;
+  }
+
+  get lastNameError(): string | null {
+    const control = this.registerForm.controls.lastName;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'Last name is required.';
+    if (control.hasError('minlength')) return 'Last name must be at least 2 characters.';
+
+    return null;
+  }
+
+  get emailError(): string | null {
+    const control = this.registerForm.controls.email;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'Email address is required.';
+    if (control.hasError('email')) return 'Please enter a valid email address.';
+
+    return null;
+  }
+
+  get passwordError(): string | null {
+    const control = this.registerForm.controls.password;
+
+    if (!control.touched || control.valid) return null;
+
+    if (control.hasError('required')) return 'Password is required.';
+    if (control.hasError('minlength')) return 'Password must be at least 8 characters.';
+    if (control.hasError('pattern'))
+      return 'Password must contain an uppercase letter and a special character.';
+
+    return null;
+  }
+
+  isPasswordRequirementMet(requirement: 'length' | 'uppercase' | 'special'): boolean {
+    const password = this.registerForm.controls.password.value;
+
+    switch (requirement) {
+      case 'length':
+        return password.length >= 8;
+
+      case 'uppercase':
+        return /[A-Z]/.test(password);
+
+      case 'special':
+        return /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    }
+  }
 }
