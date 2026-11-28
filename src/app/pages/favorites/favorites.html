@@ -93,7 +93,7 @@
 
               <div class="favorite-card__rating">
                 <i class="fa-solid fa-star"></i>
-                <span>{{ product.rating }}</span>
+                <span>{{ product.rating | number: '1.1-1'}}</span>
               </div>
 
               <span class="favorite-card__price"> {{ product.price | number: '1.2-2' }} ₾ </span>

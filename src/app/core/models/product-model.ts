@@ -57,4 +57,16 @@ export interface ProductDetailsResponse {
   };
 }
 
-
+export interface ProductFilterParams {
+  search?: string;
+  brand?: string;
+  inStock?: boolean;
+  sortBy?: string;
+  categoryId?: number;
+  minRating?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  sortDescending?: boolean;
+  take: number;
+  page: number;
+}

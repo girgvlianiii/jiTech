@@ -20,6 +20,118 @@
     </p>
   </div>
 
+  <!-- Filter Toolbar -->
+  <div class="products-toolbar">
+    <button
+      type="button"
+      class="filter-toggle"
+      (click)="toggleFilters()"
+      [attr.aria-expanded]="filtersOpen()"
+    >
+      <i class="fa-solid fa-sliders"></i>
+      Filters
+
+      @if (activeFilterCount() > 0) {
+        <span class="filter-count">{{ activeFilterCount() }}</span>
+      }
+
+      <i
+        class="fa-solid fa-chevron-down filter-chevron"
+        [class.filter-chevron--open]="filtersOpen()"
+      ></i>
+    </button>
+
+    <div class="products-sort">
+      <label for="product-sort">Sort by</label>
+
+      <select id="product-sort" [value]="sortBy()" (change)="onSortChange($event)">
+        <option value="">Default</option>
+        <option value="Price">Price</option>
+        <option value="Rating">Rating</option>
+        <option value="Name">Name</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Filter Panel -->
+  @if (filtersOpen()) {
+    <div class="filter-panel">
+      <div class="filter-panel__header">
+        <div>
+          <h3>Filter products</h3>
+          <p>Find exactly what you're looking for.</p>
+        </div>
+
+        <button type="button" class="filter-clear" (click)="clearFilters()">Clear all</button>
+      </div>
+
+      <div class="filter-panel__fields">
+        <div class="filter-field">
+          <label for="filter-brand">Brand</label>
+          <input
+            id="filter-brand"
+            type="text"
+            placeholder="Enter brand..."
+            [value]="brandFilter()"
+            (input)="onBrandChange($event)"
+          />
+        </div>
+
+        <div class="filter-field">
+          <label>Price range (₾)</label>
+
+          <div class="filter-price">
+            <input
+              type="number"
+              placeholder="Min price"
+              min="0"
+              [value]="minPrice() ?? ''"
+              (input)="onMinPriceChange($event)"
+            />
+
+            <input
+              type="number"
+              placeholder="Max price"
+              min="0"
+              [value]="maxPrice() ?? ''"
+              (input)="onMaxPriceChange($event)"
+            />
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-rating">Minimum rating</label>
+
+          <select id="filter-rating" [value]="minRating() ?? ''" (change)="onRatingChange($event)">
+            <option value="">Any rating</option>
+            <option value="1">1+ stars</option>
+            <option value="2">2+ stars</option>
+            <option value="3">3+ stars</option>
+            <option value="4">4+ stars</option>
+            <option value="5">5 stars</option>
+          </select>
+        </div>
+
+        <div class="filter-field filter-field--stock">
+          <label for="filter-stock">In stock only</label>
+
+          <input
+            id="filter-stock"
+            type="checkbox"
+            [checked]="inStockOnly()"
+            (change)="onStockChange($event)"
+          />
+        </div>
+      </div>
+
+      <div class="filter-panel__footer">
+        <span>Adjust your filters and apply when ready.</span>
+
+        <button type="button" class="filter-apply" (click)="applyFilters()">Apply filters</button>
+      </div>
+    </div>
+  }
+
   @if (isLoading()) {
     <div class="products-grid">
       @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {

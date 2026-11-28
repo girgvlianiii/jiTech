@@ -20,6 +20,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  animation: notFoundEnter 0.7s ease both;
 }
 
 .error-visual {
@@ -28,6 +29,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 36px;
+  animation: errorVisualEnter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .error-circle {
@@ -69,6 +71,7 @@
   top: 5px;
   right: -22px;
   transform: rotate(12deg);
+  animation: floatOne 3.5s ease-in-out infinite;
 }
 
 .icon-two {
@@ -76,6 +79,7 @@
   left: -22px;
   color: #f59e0b;
   transform: rotate(-12deg);
+  animation: floatTwo 4s ease-in-out infinite;
 }
 
 .error-label {
@@ -183,6 +187,56 @@ h1 {
   background: #22c55e;
 }
 
+/* Keyframes */
+
+@keyframes notFoundEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes errorVisualEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatOne {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(16deg);
+  }
+}
+
+@keyframes floatTwo {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-12deg);
+  }
+
+  50% {
+    transform: translateY(9px) rotate(-16deg);
+  }
+}
+
+/* Responsive */
+
 @media (max-width: 480px) {
   .not-found {
     min-height: 65vh;
@@ -210,5 +264,22 @@ h1 {
   .home-button,
   .shop-button {
     width: 100%;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-container,
+  .error-visual,
+  .icon-one,
+  .icon-two {
+    animation: none;
+  }
+
+  .home-button,
+  .shop-button,
+  .arrow {
+    transition: none;
   }
 }
