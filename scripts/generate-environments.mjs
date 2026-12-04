@@ -32,10 +32,16 @@ const { API_BASE_URL, STEP_KEY } = process.env;
 
 if (!API_BASE_URL || !STEP_KEY) {
   throw new Error(
-    'Missing API_BASE_URL or STEP_KEY. Check your .env file or Netlify environment variables.'
+    'Missing API_BASE_URL or STEP_KEY. Check your .env file or Netlify environment variables.',
   );
 }
 
+// Ensure the environments directory exists.
+const environmentsDir = path.join(root, 'src', 'environments');
+
+fs.mkdirSync(environmentsDir, { recursive: true });
+
+// Generate Angular environment files.
 const environments = [
   {
     file: 'environment.ts',
@@ -55,12 +61,7 @@ for (const environment of environments) {
 };
 `;
 
-  const outputPath = path.join(
-    root,
-    'src',
-    'environments',
-    environment.file
-  );
+  const outputPath = path.join(environmentsDir, environment.file);
 
   fs.writeFileSync(outputPath, content);
 
